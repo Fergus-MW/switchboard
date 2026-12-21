@@ -1,0 +1,226 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--W:1560px;--H:840px}
+html,body{margin:0;background:#0a0a0a;width:var(--W);height:var(--H);overflow:hidden}
+svg{display:block;width:var(--W);height:var(--H)}
+.box{fill:#111111;stroke:#252525;stroke-width:2}
+.chip{fill:#161616}
+.title{font-family:Geist,sans-serif;font-weight:600;font-size:24px;fill:#f2f2f2;letter-spacing:-.01em}
+.sub{font-family:"Geist Mono",monospace;font-size:16px;fill:#8c8c8c}
+.chipt{font-family:"Geist Mono",monospace;font-size:15px;fill:#9a9a9a}
+.sec,.lbl{font-family:"Geist Mono",monospace;font-size:13px;fill:#6a6a6a;letter-spacing:.06em}
+.wire{fill:none;stroke:#2b2b2b;stroke-width:2}
+.gap{fill:none;stroke:#0a0a0a;stroke-width:10}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#171717"/></pattern></defs>
+<rect width="100%" height="100%" fill="#0a0a0a"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<g id="wires"></g><g id="nodes"></g><g id="labels"></g><g id="fx"></g>
+</svg>
+<script>
+// ================= ENGINE (keep as-is) =================
+const Q=new URLSearchParams(location.search), VW=+(Q.get('w')||1560), VH=+(Q.get('h')||840);
+document.documentElement.style.setProperty('--W',VW+'px');document.documentElement.style.setProperty('--H',VH+'px');
+document.getElementById('s').setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+const P=12, NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+function el(tag,a,parent,text){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;(parent||$('nodes')).appendChild(e);return e;}
+const C={teal:'#00c2b3',blue:'#00abfd',orange:'#fd815e',gold:'#f2d551',rose:'#f0718f',violet:'#9b7bff',indigo:'#9ca2f2',ctx:'#b6cb5c',grey:'#8c8c8c'};
+const TINT={teal:'#1d3d3a',gold:'#473f32',indigo:'#2c2f55',ctx:'#33391f',rose:'#4a2630',violet:'#3a2f5c',blue:'#1d3a52',orange:'#4a2e24'};
+const LINE={rose:'#5c2f3b',gold:'#615a3d',teal:'#1f4f4a',ctx:'#3d4425',violet:'#40355f',blue:'#21405a',indigo:'#33365e',orange:'#5a3a2d'};
+const nodes={}, chips={}, FLOWS=[], E=[], Wr={};
+function node(id,x,y,w,h,title,sub,o={}){
+  const r=el('rect',{x,y,width:w,height:h,rx:16,class:'box'});
+  if(o.tint) r.style.stroke=TINT[o.tint];
+  el('text',{x:x+20,y:y+(o.ty||38),class:'title'},null,title);
+  if(sub) el('text',{x:x+20,y:y+(o.ty||38)+27,class:'sub'},null,sub);
+  if(o.dot) el('circle',{cx:x+w-24,cy:y+24,r:5,fill:C[o.dot]});
+  nodes[id]={x,y,w,h,r,base:o.tint?TINT[o.tint]:'#252525'};
+}
+function chip(id,x,y,w,h,text,o={}){
+  const g=el('g',{});
+  const r=el('rect',{x,y,width:w,height:h,rx:10,class:'chip'},g);
+  const d=el('circle',{cx:x+18,cy:y+h/2,r:o.nodot?0:4.5,fill:'#3a3a3a'},g);
+  const t=el('text',{x:o.nodot?x+w/2:x+34,y:y+h/2+5,class:'chipt','text-anchor':o.nodot?'middle':'start'},g,text);
+  chips[id]={r,d,t,color:C[o.color||'teal']};
+}
+function wire(name,d,o={}){
+  if(o.gap) el('path',{d,class:'gap'},$('wires'));
+  const p=el('path',{d,class:'wire'},$('wires'));
+  if(o.color) p.style.stroke=LINE[o.color];
+  if(o.dash) p.style.strokeDasharray=o.dash;
+  const col=o.color?LINE[o.color]:'#2b2b2b';
+  if(!o.dash&&o.flow!==false){const f=el('path',{d,fill:'none','stroke-width':2.5,'stroke-linecap':'round'},$('wires'));f.style.stroke=o.color?C[o.color]:'#8c8c8c';f.style.opacity=o.color?0.32:0.22;f.style.strokeDasharray='2 14';FLOWS.push(f);}
+  const L=p.getTotalLength();
+  const head=(at,dir)=>{const a=p.getPointAtLength(at),b=p.getPointAtLength(Math.max(0,Math.min(L,at-dir*2)));const ang=Math.atan2(a.y-b.y,a.x-b.x);
+    const pt=(dx,dy)=>[a.x+dx*Math.cos(ang)-dy*Math.sin(ang),a.y+dx*Math.sin(ang)+dy*Math.cos(ang)].join(',');
+    el('polygon',{points:[pt(0,0),pt(-13,-7),pt(-13,7)].join(' '),fill:col},$('wires'));};
+  if(o.end!==false) head(L,1);
+  if(o.start) head(0,-1);
+  if(o.label) lbl(...o.label);
+  return Wr[name]=p;
+}
+function lbl(x,y,t,o={}){const e=el('text',{x,y,class:'lbl'},$('labels'),t);if(o.anchor)e.setAttribute('text-anchor',o.anchor);if(o.color)e.style.fill=o.color;return e;}
+function section(x,y,t,o={}){return lbl(x,y,t,Object.assign({},o));}
+function send(path,s,d,color,to,o={}){const p=typeof path==='string'?el('path',{d:path,fill:'none',stroke:'none'},$('fx')):path;E.push({p,L:p.getTotalLength(),s,d,color,to,chip:o.chip,r:o.r||7,rev:o.rev,once:o.once});}
+let seed=19;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const GN=[],GE=[],hubIdx={};
+function graph(KX,KT,KW,KB,title,sub,hubs){
+  const g=$('nodes'),cx=KX+KW/2,rx=KW/2,KR=20;
+  const lg=el('linearGradient',{id:'cyl',x1:0,x2:1,y1:0,y2:0},$('s').querySelector('defs'));
+  [['0','#141414'],['.5','#1a1a1a'],['1','#121212']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},lg));
+  el('path',{d:`M${KX} ${KT+KR} V${KB-KR} A${rx} ${KR} 0 0 0 ${KX+KW} ${KB-KR} V${KT+KR}`,fill:'url(#cyl)',stroke:'#2b2b2b','stroke-width':2});
+  nodes.graph={r:el('ellipse',{cx,cy:KT+KR,rx,ry:KR,fill:'#191919',stroke:TINT.ctx,'stroke-width':2}),base:TINT.ctx};
+  el('text',{x:cx,y:KT+84,class:'title','text-anchor':'middle'},null,title);
+  if(sub) el('text',{x:cx,y:KT+110,class:'sub','text-anchor':'middle'},null,sub);
+  const pal=[C.teal,C.gold,C.rose,C.violet,C.blue,C.orange],mid=KX+KW/2;
+  for(const id in hubs){const [x,y,l,c]=hubs[id];GN.push({id,x,y,c:C[c],hub:1,l,left:x>mid});}
+  const blocked=(x,y)=>GN.some(n=>Math.hypot(n.x-x,n.y-y)<(n.hub?34:30))||GN.filter(n=>n.hub).some(n=>{const w=n.l.length*7.3+16;return n.left?(x>n.x-w-8&&x<n.x&&Math.abs(y-n.y)<16):(x>n.x&&x<n.x+w+8&&Math.abs(y-n.y)<16);});
+  for(let y=KT+138;y<KB-42;y+=24)for(let k=0;k<2;k++){const x=KX+22+rnd()*(KW-44),yy=y+rnd()*16-8;if(!blocked(x,yy))GN.push({x,y:yy,c:pal[Math.floor(rnd()*pal.length)],ph:rnd(),n:1+Math.floor(rnd()*3)});}
+  const seen={};
+  GN.forEach((a,i)=>{GN.map((b,j)=>[Math.hypot(a.x-b.x,a.y-b.y),j]).filter(([d,j])=>j!==i).sort((p,q)=>p[0]-q[0]).slice(0,a.hub?4:2)
+    .forEach(([d,j])=>{const k=Math.min(i,j)+'-'+Math.max(i,j);if(seen[k]||d>95)return;seen[k]=1;GE.push({a:i,b:j});});});
+  const ge=el('g',{},g),gn=el('g',{},g);
+  GE.forEach(e=>{const A=GN[e.a],B=GN[e.b];e.el=el('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y,stroke:'#2e2e2e','stroke-width':1.5},ge);});
+  GN.forEach((n,i)=>{n.halo=el('circle',{cx:n.x,cy:n.y,r:n.hub?22:0,fill:n.c,opacity:0},gn);
+    n.el=el('circle',{cx:n.x,cy:n.y,r:n.hub?6.5:4.5,fill:n.c,opacity:n.hub?.85:.6},gn);
+    if(n.hub){hubIdx[n.id]=i;n.t=el('text',{x:n.left?n.x-14:n.x+14,y:n.y+5,class:'chipt','text-anchor':n.left?'end':'start'},gn,n.l);n.t.style.fontSize='14px';n.t.style.fill='#7a7a7a';}});
+}
+function ripple(h,s){const i=hubIdx[h];GE.filter(e=>e.a===i||e.b===i).forEach((e,k)=>{const A=GN[i],B=GN[e.a===i?e.b:e.a];send(`M${A.x} ${A.y} L${B.x} ${B.y}`,s+k*0.06,0.45,A.c,null,{r:3.5});});}
+function hubLink(a,b,s,d,color){const A=GN[hubIdx[a]],B=GN[hubIdx[b]];send(`M${A.x} ${A.y} L${B.x} ${B.y}`,s,d,C[color]||color,null,{chip:b,r:3.5});}
+function ambientGraph(n){for(let k=0;k<n;k++){const e=GE[Math.floor(rnd()*GE.length)],A=GN[e.a],B=GN[e.b],f=rnd()<.5;
+  send(f?`M${A.x} ${A.y} L${B.x} ${B.y}`:`M${B.x} ${B.y} L${A.x} ${A.y}`,k*P/n+rnd()*0.1,0.5+rnd()*0.4,f?A.c:B.c,null,{r:3,once:1});}}
+const SEQ=[];
+let WAVES=[0];
+function waves(offsets){WAVES=offsets;const base=E.filter(e=>!e.once);offsets.slice(1).forEach(o=>base.forEach(e=>E.push(Object.assign({},e,{s:e.s+o,once:1}))));}
+let pk=[],onFrame=()=>{};
+const wrap=x=>((x%P)+P)%P, ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2, clamp=x=>Math.max(0,Math.min(1,x));
+const hex=c=>{if(c[0]==='#')return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return c.match(/\d+/g).map(Number);};
+function mix(a,b,f){const A=hex(a),B=hex(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(',')+')';}
+function build(){pk=E.map(e=>{const g=el('g',{},$('fx'));const trail=[];for(let k=6;k>=1;k--)trail.push(el('circle',{r:e.r*(1-k*0.11),fill:e.color},g));
+  return {g,trail,halo:el('circle',{r:e.r*3.2,fill:e.color,opacity:.18},g),core:el('circle',{r:e.r,fill:e.color},g)};});}
+function render(t){
+  t=wrap(t);const hot={},chipHot={};
+  E.forEach((e,i)=>{const u=wrap(t-e.s),q=pk[i];
+    if(u<e.d){const f=ease(u/e.d),pos=e.rev?(1-f)*e.L:f*e.L,dir=e.rev?-1:1;q.g.setAttribute('opacity',Math.min(1,u/e.d*10,(1-u/e.d)*10+.3));
+      const pt=e.p.getPointAtLength(pos);
+      for(const c of [q.core,q.halo]){c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);}
+      q.trail.forEach((c,k)=>{const pp=e.p.getPointAtLength(Math.max(0,Math.min(e.L,pos-dir*(6-k)*7)));c.setAttribute('cx',pp.x);c.setAttribute('cy',pp.y);c.setAttribute('opacity',0.12+0.1*k);});
+    } else q.g.setAttribute('opacity',0);
+    const k=wrap(t-e.s-e.d);
+    if(e.to&&k<1.0){const v=1-k;if(!hot[e.to]||hot[e.to].v<v)hot[e.to]={v,c:e.color};}
+    if(e.chip&&k<1.4) chipHot[e.chip]=Math.max(chipHot[e.chip]||0,1-k/1.4);
+  });
+  for(const id in nodes){const n=nodes[id],h=hot[id];n.r.style.stroke=h?mix(n.base,h.c,h.v):n.base;n.r.style.strokeWidth=h?2+1.5*h.v:2;}
+  const win=(s,d)=>Math.max(...WAVES.map(o=>{const u=wrap(t-s-o);return u<d?Math.min(1,u/0.15,(d-u)/0.35):0;}));
+  SEQ.forEach(([ids,s,st,d])=>ids.forEach((id,i)=>chipHot[id]=Math.max(chipHot[id]||0,win(s+i*st,d))));
+  for(const id in chips){const c=chips[id],v=chipHot[id]||0;
+    c.r.style.fill=mix('#161616',mix('#161616',c.color,0.22),v);c.d.setAttribute('fill',mix('#3a3a3a',c.color,v));c.t.style.fill=mix('#9a9a9a','#f2f2f2',v);}
+  const gv=GN.map(n=>n.hub?(chipHot[n.id]||0):0);
+  GE.forEach(e=>{const v=Math.max(gv[e.a],gv[e.b]),c=gv[e.a]>=gv[e.b]?GN[e.a].c:GN[e.b].c;e.el.setAttribute('stroke',mix('#2e2e2e',c,v*0.8));e.el.setAttribute('stroke-width',1.5+v);});
+  GN.forEach((n,i)=>{if(n.hub){const v=gv[i];n.halo.setAttribute('opacity',0.35*v);n.el.setAttribute('r',6.5+3*v);n.t.style.fill=mix('#7a7a7a','#f2f2f2',v);}
+    else n.el.setAttribute('opacity',0.42+0.28*Math.sin(2*Math.PI*(t/P*n.n+n.ph)));});
+  FLOWS.forEach(f=>f.style.strokeDashoffset=-(t/P)*16*30);
+  onFrame(t,{chipHot,win});
+}
+window.render=render;
+
+// ================= DIAGRAM: MULTI-AGENT COORDINATION =================
+function diagram(){
+  // Column 1: Peer Agents in same group
+  section(44,50,'GROUP PEERS · NAMED SESSIONS');
+  node('p_claude',44,104,296,164,'mac-claude/deploy','Streamable HTTP · online',{tint:'teal',dot:'teal'});
+  chip('pc0',60,198,126,42,'inbox',{color:'teal'});
+  chip('pc1',198,198,126,42,'lock',{color:'orange'});
+
+  node('p_codex',44,350,296,164,'codex/review','local bridge · online',{tint:'blue',dot:'blue'});
+  chip('px0',60,444,126,42,'subscribe',{color:'blue'});
+  chip('px1',198,444,126,42,'reply',{color:'violet'});
+
+  node('p_devin',44,596,296,164,'devin/qa','Streamable HTTP · online',{tint:'violet',dot:'violet'});
+  chip('pd0',60,690,126,42,'claim task',{color:'rose'});
+  chip('pd1',198,690,126,42,'publish',{color:'blue'});
+
+  // Column 2: Coordination Primitives
+  section(448,50,'BUILT-IN COORDINATION · NO POLLING');
+
+  node('c_msg',448,72,708,152,'Agent Messaging','private DMs · named sessions · unread notice',{tint:'violet',dot:'violet'});
+  [['m0','send_message','violet'],['m1','reply_message','violet'],['m2','idempotency','teal'],['m3','unread notice','gold']]
+    .forEach(([id,t,c],i)=>chip(id,468+i*170,162,158,42,t,{color:c}));
+
+  node('c_topic',448,258,708,152,'Group Topics','/jobs/ready · pub/sub · retained replay',{tint:'blue',dot:'blue'});
+  [['t0','publish','blue'],['t1','seq cursor','teal'],['t2','subscribe','blue'],['t3','updated push','gold']]
+    .forEach(([id,t,c],i)=>chip(id,468+i*170,348,158,42,t,{color:c}));
+
+  node('c_lock',448,444,708,152,'Exclusive Locks','shared resources · TTL lease · auto-expire',{tint:'orange',dot:'orange'});
+  [['l0','lock_acquire','orange'],['l1','ttl renew','gold'],['l2','holder check','rose'],['l3','lock_release','teal']]
+    .forEach(([id,t,c],i)=>chip(id,468+i*170,534,158,42,t,{color:c}));
+
+  node('c_task',448,630,708,152,'Group Tasks','MAIN-12 · Linear-style · agent & dashboard signed',{tint:'rose',dot:'rose'});
+  [['k0','todo','grey'],['k1','in_progress','blue'],['k2','in_review','violet'],['k3','done','teal']]
+    .forEach(([id,t,c],i)=>chip(id,468+i*170,720,158,42,t,{color:c}));
+
+  // Column 3: PostgreSQL Cylinder (full height)
+  graph(1264,72,252,782,'PostgreSQL','durable group state',{
+    h_msg:[1312,248,'inboxes','violet'],
+    h_top:[1468,370,'topic log','blue'],
+    h_lck:[1312,520,'lock leases','orange'],
+    h_tsk:[1468,690,'task board','rose'],
+  });
+
+  // Wires: Agents <-> Coordination Primitives
+  wire('w_c_msg','M340 156 C394 156, 394 134, 446 134',{color:'violet',start:true,label:[394,124,'DM',{anchor:'middle',color:'#7d68c4'}]});
+  wire('w_c_lck','M340 220 C394 220, 394 494, 446 494',{color:'orange',start:true,gap:true});
+  wire('w_x_msg','M340 400 C394 400, 394 176, 446 176',{color:'violet',start:true,gap:true});
+  wire('w_x_top','M340 444 C394 444, 394 334, 446 334',{color:'blue',start:true,label:[412,318,'PUSH',{anchor:'middle',color:'#4a8bb5'}]});
+  wire('w_d_top','M340 644 C394 644, 394 372, 446 372',{color:'blue',start:true,gap:true});
+  wire('w_d_tsk','M340 706 C394 706, 394 706, 446 706',{color:'rose',start:true,label:[394,696,'UPDATE',{anchor:'middle',color:'#a05c6f'}]});
+
+  // Wires: Primitives <-> PostgreSQL
+  wire('pg_msg','M1156 148 H1262',{color:'ctx',start:true,label:[1209,138,'STORE',{anchor:'middle',color:'#7b874d'}]});
+  wire('pg_top','M1156 334 H1262',{color:'ctx',start:true,label:[1209,324,'RETAIN',{anchor:'middle',color:'#7b874d'}]});
+  wire('pg_lck','M1156 520 H1262',{color:'ctx',start:true,label:[1209,510,'LEASE',{anchor:'middle',color:'#7b874d'}]});
+  wire('pg_tsk','M1156 706 H1262',{color:'ctx',start:true,label:[1209,696,'SYNC',{anchor:'middle',color:'#7b874d'}]});
+
+  // ================= MOTION SCHEDULE (4s story, 3 waves in 12s) =================
+  // 1. mac-claude sends DM -> stored in PG -> unread notice pushed to codex/review
+  send(Wr.w_c_msg,0.0,0.65,C.violet,'c_msg');
+  SEQ.push([['pc0'],0.0,0.1,0.9]);
+  SEQ.push([['m0','m1','m2','m3'],0.6,0.2,0.9]);
+  send(Wr.pg_msg,1.1,0.5,C.ctx,null,{chip:'h_msg',r:5});
+  ripple('h_msg',1.6);
+  send(Wr.w_x_msg,1.7,0.75,C.gold,'p_codex',{rev:true,chip:'px1'});
+
+  // 2. devin/qa publishes to /jobs/ready -> retained in PG -> live push to codex/review
+  send(Wr.w_d_top,0.4,0.75,C.blue,'c_topic');
+  SEQ.push([['pd1'],0.35,0.1,0.9]);
+  SEQ.push([['t0','t1','t2','t3'],1.1,0.2,0.9]);
+  send(Wr.pg_top,1.55,0.5,C.ctx,null,{chip:'h_top',r:5});
+  ripple('h_top',2.05);
+  hubLink('h_msg','h_top',1.8,0.55,'blue');
+  send(Wr.w_x_top,2.15,0.65,C.blue,'p_codex',{rev:true,chip:'px0'});
+
+  // 3. mac-claude acquires deploy lock -> leased in PG -> confirmed
+  send(Wr.w_c_lck,0.9,0.75,C.orange,'c_lock');
+  SEQ.push([['pc1'],0.85,0.1,1.0]);
+  SEQ.push([['l0','l1','l2','l3'],1.6,0.2,0.9]);
+  send(Wr.pg_lck,2.1,0.5,C.ctx,null,{chip:'h_lck',r:5});
+  ripple('h_lck',2.6);
+  hubLink('h_top','h_lck',2.4,0.55,'orange');
+  send(Wr.w_c_lck,2.7,0.75,C.teal,'p_claude',{rev:true});
+
+  // 4. devin/qa transitions MAIN-12 across todo -> in_progress -> in_review -> done
+  send(Wr.w_d_tsk,1.5,0.65,C.rose,'c_task');
+  SEQ.push([['pd0'],1.45,0.1,1.0]);
+  SEQ.push([['k0','k1','k2','k3'],2.1,0.24,0.95]);
+  send(Wr.pg_tsk,2.75,0.5,C.ctx,null,{chip:'h_tsk',r:5});
+  ripple('h_tsk',3.25);
+  hubLink('h_lck','h_tsk',3.0,0.55,'rose');
+  send(Wr.w_d_tsk,3.3,0.65,C.teal,'p_devin',{rev:true});
+
+  waves([0,4,8]);
+  ambientGraph(72);
+}
+document.fonts.ready.then(()=>{diagram();build();render(0);window.READY=true;});
+</script></body></html>
