@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101119">
+    <title>MCP Switchboard</title>
+    <link rel="stylesheet" href="/app.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main id="login" class="login" hidden>
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h1 id="login-title">MCP Switchboard</h1>
+        <p>Sign in to manage your MCP gateway.</p>
+        <form id="login-form" class="form">
+          <div id="password-fields" class="form" hidden>
+            <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="username" disabled></label>
+            <label>Password<input name="password" type="password" required maxlength="256" autocomplete="current-password" disabled></label>
+          </div>
+          <label id="token-field">Admin token<input name="token" type="password" required maxlength="512" autocomplete="off" placeholder="Enter your admin token"></label>
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+          <button class="primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <button id="login-method" type="button" data-action="toggle-login" class="ghost login-method" hidden>Use admin token</button>
+      </section>
+    </main>
+    <div id="app" class="shell" hidden>
+      <aside class="sidebar" aria-label="Switchboard navigation">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div><strong>Switchboard</strong><small>MCP Gateway</small></div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label"><span>Workspaces</span><button type="button" data-action="new-workspace" class="icon-button" aria-label="New workspace" title="New workspace">+</button></div>
+          <nav id="workspaces" aria-label="Workspaces"></nav>
+          <div id="workspace-navigation" hidden>
+            <button type="button" class="group-nav workspace-mcps" data-action="workspace-upstreams">Workspace MCPs</button>
+            <div class="sidebar-label"><span>Groups</span><button type="button" data-action="new-group" class="icon-button" aria-label="New group" title="New group">+</button></div>
+            <nav id="groups" aria-label="Groups"></nav>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button type="button" data-action="admin-login" class="ghost">Sign-in settings</button>
+          <button type="button" data-action="logout" class="ghost">Sign out <span aria-hidden="true">↗</span></button>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong></div>
+          <div class="topbar-actions">
+            <button type="button" data-action="refresh" class="ghost refresh">Refresh <span aria-hidden="true">↻</span></button>
+          </div>
+        </header>
+        <main class="workspace-body" id="main"></main>
+      </div>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="icon-button" data-action="dismiss" aria-label="Close dialog">×</button></div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

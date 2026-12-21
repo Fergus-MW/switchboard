@@ -1,0 +1,12 @@
+{
+  "name": "switchboard",
+  "interface": { "displayName": "MCP Switchboard" },
+  "plugins": [
+    {
+      "name": "switchboard",
+      "source": { "source": "local", "path": "./plugins/switchboard" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

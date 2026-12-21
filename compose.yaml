@@ -1,0 +1,55 @@
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in .env}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      ALLOW_PRIVATE_HTTP: ${ALLOW_PRIVATE_HTTP:-false}
+      OAUTH_CALLBACK_ORIGIN: ${OAUTH_CALLBACK_ORIGIN:-}
+      TOPIC_RETENTION: ${TOPIC_RETENTION:-1000}
+      PGHOST: db
+      PGDATABASE: switchboard
+      PGUSER: switchboard
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok) process.exitCode=1}).catch(()=>{process.exitCode=1})"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+      start_period: 5s
+  # Figma's hosted MCP refuses client registration from Switchboard, so Figma runs here.
+  # Add a connection in the dashboard at http://figma:3333/mcp with header X-Figma-Token: <personal access token>.
+  # No published port: only the gateway reaches it.
+  figma:
+    image: node:24-bookworm-slim
+    init: true
+    restart: unless-stopped
+    user: node
+    command: ["npx", "-y", "figma-developer-mcp@0.13.2", "--host", "0.0.0.0", "--port", "3333", "--no-telemetry", "--skip-image-downloads"]
+    environment:
+      HOME: /tmp
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: switchboard
+      POSTGRES_USER: switchboard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U switchboard -d switchboard"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  postgres:

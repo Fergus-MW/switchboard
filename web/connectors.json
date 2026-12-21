@@ -1,0 +1,3766 @@
+[
+  {
+    "id": "ai.circleback/mcp",
+    "alias": "circleback",
+    "title": "Circleback",
+    "description": "Search meetings and transcripts, manage notes and action items, and find connected calendar events and email.",
+    "url": "https://circleback.ai/api/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.wisprflow/mcp",
+    "alias": "wispr-flow",
+    "title": "Wispr Flow",
+    "description": "Search Notetaker meeting summaries, notes, transcripts, attendees, calendar events, and shared notes in Wispr Flow.",
+    "url": "https://api.wisprflow.ai/connect/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.slack/mcp",
+    "alias": "slack",
+    "title": "Slack",
+    "description": "Search and read Slack messages, channels, threads, files and users; send messages, react, and edit canvases. Needs your own Slack app: issuer https://mcp.slack.com plus its client ID and secret.",
+    "url": "https://mcp.slack.com/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.vercel/mcp",
+    "alias": "vercel",
+    "title": "Vercel",
+    "description": "Manage Vercel projects and deployments, read build and runtime logs, and search Vercel documentation.",
+    "url": "https://mcp.vercel.com",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.notion/mcp",
+    "alias": "notion",
+    "title": "Notion",
+    "description": "Notion's official MCP server: search, read, and update your Notion workspace from AI tools.",
+    "url": "https://mcp.notion.com/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "app.linear/linear",
+    "alias": "linear",
+    "title": "Linear",
+    "description": "Find and manage issues, projects, and documents in your Linear workspace.",
+    "url": "https://mcp.linear.app/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.stripe/mcp",
+    "alias": "stripe",
+    "title": "Stripe",
+    "description": "MCP server integrating with Stripe - tools for customers, products, payments, and more.",
+    "url": "https://mcp.stripe.com/",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.atlassian/atlassian-mcp-server",
+    "alias": "atlassian",
+    "title": "Atlassian",
+    "description": "Connect to Atlassian Jira, Confluence, Loom, and more to search, create, and manage your work.",
+    "url": "https://mcp.atlassian.com/v2/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.figma.mcp/mcp",
+    "alias": "figma",
+    "title": "Figma",
+    "description": "Read Figma files, frames and styles with a personal access token. Create one in Figma under Settings > Security > Personal access tokens, with read access to file content. Runs next to Switchboard.",
+    "url": "http://figma:3333/mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "X-Figma-Token",
+        "required": true
+      }
+    ],
+    "local": true,
+    "token": {
+      "header": "X-Figma-Token",
+      "label": "Personal access token"
+    }
+  },
+  {
+    "id": "com.supabase/mcp",
+    "alias": "supabase",
+    "title": "Supabase",
+    "description": "MCP server for interacting with the Supabase platform",
+    "url": "https://mcp.supabase.com/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.posthog/mcp",
+    "alias": "posthog",
+    "title": "PostHog",
+    "description": "Query analytics, manage feature flags and experiments, and investigate errors in PostHog.",
+    "url": "https://mcp.posthog.com/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.canva.mcp/mcp",
+    "alias": "canva",
+    "title": "Canva",
+    "description": "Create, search, edit, and export designs and assets from Canva.",
+    "url": "https://mcp.canva.com/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "io.github.getsentry/sentry-mcp",
+    "alias": "sentry",
+    "title": "Sentry",
+    "description": "MCP server for Sentry - error monitoring, issue tracking, and debugging for AI assistants",
+    "url": "https://mcp.sentry.dev/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.neon/mcp",
+    "alias": "neon",
+    "title": "Neon",
+    "description": "Official Neon MCP server for managing Neon projects and Lakebase Postgres databases.",
+    "url": "https://mcp.neon.tech/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      },
+      {
+        "name": "x-read-only",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "io.github.miroapp/mcp-server",
+    "alias": "miro",
+    "title": "Miro",
+    "description": "Official Miro MCP server - Supports context to code and creating diagrams, docs, and data tables.",
+    "url": "https://mcp.miro.com/",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.cloudflare.mcp/mcp",
+    "alias": "cloudflare-docs",
+    "title": "Cloudflare Docs",
+    "description": "Cloudflare MCP servers",
+    "url": "https://docs.mcp.cloudflare.com/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "com.paypal.mcp/mcp",
+    "alias": "paypal",
+    "title": "PayPal",
+    "description": "PayPal MCP server provides access to PayPal services and operations for AI assistants",
+    "url": "https://mcp.paypal.com/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "com.gitlab/mcp",
+    "alias": "gitlab",
+    "title": "GitLab",
+    "description": "Official GitLab MCP Server",
+    "url": "https://gitlab.com/api/v4/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "com.postman/postman-mcp-server",
+    "alias": "postman",
+    "title": "Postman",
+    "description": "Give your AI agents trusted access to the full Postman platform.",
+    "url": "https://mcp.postman.com/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "io.github.firecrawl/firecrawl-mcp-server",
+    "alias": "firecrawl",
+    "title": "Firecrawl",
+    "description": "Search, scrape, and crawl the web, plus Firecrawl Alexandria, our library of everything else.",
+    "url": "https://mcp.firecrawl.dev/v2/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "io.github.zoom/zoom-admin",
+    "alias": "zoom-admin",
+    "title": "Zoom Admin",
+    "description": "Zoom Admin server for account settings, users, groups, and permissions.",
+    "url": "https://mcp.zoom.us/mcp/admin/streamable",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.1325/mcp",
+    "alias": "ai",
+    "title": "1325.AI",
+    "description": "Verified directory of 47,000+ Black-owned U.S. businesses. Search, profiles, maps, rewards.",
+    "url": "https://agoclnqfyinwjxdmjnns.supabase.co/functions/v1/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.benroberts/b4-index",
+    "alias": "b4-index",
+    "title": "B4 Index",
+    "description": "Independent build-vs-buy index: score software categories BUILD/BUY/BRIDGE/BEWARE.",
+    "url": "https://b4-index.vercel.app/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "app.chessdna/chess-dna",
+    "alias": "chess-dna",
+    "title": "Chess DNA",
+    "description": "Chess ratings explained, an Elo calculator, and any Chess.com or Lichess player's recent games.",
+    "url": "https://mhmwmgesyguaphniiedp.supabase.co/functions/v1/chess-dna-mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.softskillsacademy/destrava",
+    "alias": "destrava-ai-mindset-fram",
+    "title": "DESTRAVA — AI Mindset Framework",
+    "description": "Official DESTRAVA framework: eight AI maturity levels and published aggregate indicators.",
+    "url": "https://orndmotmdsrpfjveuapn.supabase.co/functions/v1/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.earlyleads/earlyleads",
+    "alias": "earlyleads",
+    "title": "EarlyLeads",
+    "description": "B2B leads at a buying moment, with the why and the outreach. Ask your AI about your leads.",
+    "url": "https://yiutayjfukgjpqdtnixn.supabase.co/functions/v1/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.henkanpartners/site",
+    "alias": "henkan-partners",
+    "title": "Henkan & Partners",
+    "description": "Read-only access to Henkan Insights and a library of real A/B tests on CRO and analytics.",
+    "url": "https://ikadvbreueptbiefzyhk.supabase.co/functions/v1/site-mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.explorium/mcp-explorium",
+    "alias": "mcp-explorium",
+    "title": "mcp-explorium",
+    "description": "Access live company and contact data from Explorium's AgentSource B2B platform.",
+    "url": "https://mcp-github-registry.explorium.ai/mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": []
+  },
+  {
+    "id": "ai.neocapital/neo",
+    "alias": "neo",
+    "title": "neo",
+    "description": "Portafolio argentino consolidado, precios BYMA en vivo, cauciones y ordenes. Solo lectura.",
+    "url": "https://onlarfokemwasskttroh.supabase.co/functions/v1/neo-mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.getvda/postgres-grafana-stack-generator",
+    "alias": "postgres-grafana-stack-g",
+    "title": "postgres-grafana-stack-generator",
+    "description": "Postgres + Grafana Stack Generator",
+    "url": "https://postgres-grafana-stack-generator.getvda.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.sidetrip.connect/github",
+    "alias": "sidetrip-github",
+    "title": "Sidetrip GitHub",
+    "description": "Read-only explorer for public GitHub repos, releases, issues. Demo by Sidetrip Connect. No key.",
+    "url": "https://demo-github.sidetrip.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.sosoapi/sosoapi",
+    "alias": "sosoapi",
+    "title": "SosoAPI",
+    "description": "Prepare, schedule and publish approved social posts using your connected SosoAPI accounts.",
+    "url": "https://gqeshlawtcexsapabaui.supabase.co/functions/v1/remote-mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.topheads/executive-search",
+    "alias": "topheads",
+    "title": "TOPHEADS",
+    "description": "Search verified, anonymous senior executives ($150K+) and request introductions.",
+    "url": "https://fkfyihitfywcyrxuqtlm.supabase.co/functions/v1/mcp-server",
+    "transport": "http",
+    "auth": "none",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.1club/admin",
+    "alias": "club-admin",
+    "title": "1club admin",
+    "description": "Manage a 1club gym or club: classes, bookings, members, plans, payments and website.",
+    "url": "https://mcp.1club.ai/",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.admanage/admanage-mcp",
+    "alias": "admanage-mcp",
+    "title": "AdManage MCP",
+    "description": "Report on and manage ad campaigns across 15 channels. OAuth connections start read-only.",
+    "url": "https://mcp.admanage.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.agenticaffiliate/affiliate-networks-mcp",
+    "alias": "affiliate-networks-mcp",
+    "title": "Affiliate Networks MCP",
+    "description": "Affiliate network reporting in your AI client. Bring your own keys. Most adapters experimental.",
+    "url": "https://mcp.agenticaffiliate.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.agent-bev/library",
+    "alias": "agent-bev-library",
+    "title": "agent-bev Library",
+    "description": "The trade rulebook for beverage alcohol, country by country, each section with its official sources.",
+    "url": "https://mcp.bev-cuvee.org/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.agentgates/compute",
+    "alias": "agentgates-compute",
+    "title": "Agentgates Compute",
+    "description": "Confidential computers for AI swarms: sealed VMs (Intel TDX) by the hour, USDC over x402.",
+    "url": "https://mcp.agentgates.ai/compute",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.agenticterminal/directory",
+    "alias": "agentic-terminal-directo",
+    "title": "Agentic Terminal Directory",
+    "description": "Verified merchants accepting agentic payments on Lightning/L402/BOLT12/USDT — search, verify, pay.",
+    "url": "https://mcp.agenticterminal.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.aidoo/aidoo",
+    "alias": "aidoo-for-odoo",
+    "title": "Aidoo for Odoo",
+    "description": "Query and update your Odoo ERP in plain language, under your own Odoo access rules.",
+    "url": "https://mcp.aidoo.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.airshelf/catalog",
+    "alias": "airshelf-catalog",
+    "title": "AirShelf Catalog",
+    "description": "Cross-vendor B2B catalog for AI agents: search, compare, find equivalents, request a quote.",
+    "url": "https://mcp.airshelf.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.allgasnobrakes/agnb",
+    "alias": "all-gas-no-brakes",
+    "title": "All Gas No Brakes",
+    "description": "Voice and chat agents, calls, CRM and inbox, set up and run from your AI assistant. OAuth sign-in.",
+    "url": "https://mcp.allgasnobrakes.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.apatero/studio",
+    "alias": "apatero-studio",
+    "title": "Apatero Studio",
+    "description": "AI image and video generation, talking avatars, consistent characters and photo packs from Claude.",
+    "url": "https://mcp.apatero.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.arcangel/trademark-search",
+    "alias": "arcangel-trademark-searc",
+    "title": "Arcangel Trademark Search",
+    "description": "Check if a brand name is free as a US trademark, then start the application in chat.",
+    "url": "https://mcp.arcangel.ai/trademark",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.ariso/ari",
+    "alias": "ari-by-ariso",
+    "title": "Ari by Ariso",
+    "description": "Ari, the AI chief of staff: meetings, to-dos, reminders and memory, and work you hand to Ari.",
+    "url": "https://mcp.ari.ariso.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.arpi/arpi-mcp",
+    "alias": "arpi-mcp",
+    "title": "ARPI MCP",
+    "description": "AI-powered ECG analysis: submit ECG images and receive diagnosis reports from ARPI's ECG AI.",
+    "url": "https://mcp.arpi.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.askyouraudience/ask-your-audience",
+    "alias": "ask-your-audience",
+    "title": "Ask Your Audience",
+    "description": "Test ideas, messages and ads with Human Digital Twins built from real people, in your AI assistant.",
+    "url": "https://mcp.askyouraudience.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.atlaso/mcp",
+    "alias": "atlaso-memory",
+    "title": "Atlaso Memory",
+    "description": "Atlaso, the AI memory layer: one shared, persistent memory for every AI tool you connect.",
+    "url": "https://mcp.atlaso.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.audiopod/audiopod",
+    "alias": "audiopod-ai",
+    "title": "AudioPod AI",
+    "description": "Audio AI tools: transcription with speakers, stems, noise removal, MIDI, speech, voices and music.",
+    "url": "https://mcp.audiopod.ai/",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.audiopod/audiopod-core",
+    "alias": "audiopod-ai-core",
+    "title": "AudioPod AI (core)",
+    "description": "Transcribe with speaker labels, split stems, remove noise, separate speakers, convert audio to MIDI.",
+    "url": "https://mcp.audiopod.ai/core",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.autobound/signals",
+    "alias": "autobound-signals",
+    "title": "Autobound Signals",
+    "description": "35+ B2B signal types and 700+ subtypes, resolved to companies and people: funding, hiring, intent.",
+    "url": "https://mcp.autobound.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "aero.avioverse/library",
+    "alias": "avioverse",
+    "title": "Avioverse",
+    "description": "EASA, FAA and EMAR rules, ADs, SIBs, TCDS and service difficulty reports; read-only; Avioverse Pro",
+    "url": "https://mcp.avioverse.aero/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.axonagentic/neuroautomata",
+    "alias": "axon-neuroautomata",
+    "title": "Axon NeuroAutomata",
+    "description": "Protein analysis: ESM-2/ESMC embeddings, mutation scoring, landscape scans, ESMFold structure.",
+    "url": "https://mcp.neuroautomata.axonagentic.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.bassethound/bassethound",
+    "alias": "bassethound-by-nimblebra",
+    "title": "Bassethound by NimbleBrain",
+    "description": "Company intelligence for AI agents: a five-layer domain dossier in one sniff_domain call.",
+    "url": "https://mcp.bassethound.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.biddeed/biddeed-mcp",
+    "alias": "biddeed-mcp",
+    "title": "BidDeed MCP",
+    "description": "AI-powered foreclosure auction intelligence for Florida counties via MCP tools.",
+    "url": "https://mcp.biddeed.ai/api/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.bloopo/bloopo",
+    "alias": "bloopo-creative-mcp",
+    "title": "Bloopo — Creative MCP",
+    "description": "Create and edit images, video and audio. Research brands and manage saved creative assets.",
+    "url": "https://mcp.bloopo.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.boltclaw/boltclaw",
+    "alias": "bolt-claw",
+    "title": "Bolt Claw",
+    "description": "Schedule posts, answer comments and DMs, auto-DM commenters, run link-in-bio pages and referrals.",
+    "url": "https://mcp.boltclaw.ai/apps",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.botinfo/robot-market-data",
+    "alias": "botinfo-advanced-robot-m",
+    "title": "BotInfo — Advanced Robot Market Data",
+    "description": "Checkout-verified prices, stock, US FCC status and buy routes for humanoid and quadruped robots",
+    "url": "https://mcp.botinfo.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.simular/box",
+    "alias": "box-by-simular",
+    "title": "box by Simular",
+    "description": "A cloud Linux desktop for your AI: browse, click, type, read the screen and run commands.",
+    "url": "https://mcp.box.simular.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.brainmemory/brain",
+    "alias": "brain-memory",
+    "title": "Brain Memory",
+    "description": "Persistent memory for AI agents: one brain shared across Claude, Cursor, Codex and more.",
+    "url": "https://mcp.brainmemory.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.buildonce/ai-pages",
+    "alias": "build-once-ai-pages",
+    "title": "Build Once AI Pages",
+    "description": "Publish and host web pages: an HTML page goes online at its own address in one step.",
+    "url": "https://mcp.buildonce.ai/",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.burli/connect",
+    "alias": "burli-connect",
+    "title": "Burli Connect",
+    "description": "Hosted MCP for workplace apps: Microsoft sign-in, connectors, skills, confirmed writes.",
+    "url": "https://mcp.burli.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.byteray/byteray-mcp",
+    "alias": "byteray-ai",
+    "title": "ByteRay AI",
+    "description": "Hunt zero-days by talking to binaries. 40+ tools. Hosted, OAuth + SSO, invite: hi@byteray.ai",
+    "url": "https://mcp.byteray.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.cardboard/cardboard",
+    "alias": "cardboard-ai",
+    "title": "Cardboard AI",
+    "description": "Edit your own videos by chatting in Claude or ChatGPT: cut, caption, add music and export.",
+    "url": "https://mcp.cardboard.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.carriersfy/carriersfy-si-factory-mcp",
+    "alias": "carriersfy-si-factory-mc",
+    "title": "Carriersfy SI Factory MCP",
+    "description": "Ask your AI about your Digital Employee: status, voice minutes, leads and appointments. Read-only.",
+    "url": "https://mcp.carriersfy.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.celesto/mcp",
+    "alias": "celesto-cloud-computers",
+    "title": "Celesto Cloud Computers",
+    "description": "Hosted MCP for Celesto cloud computers: create, exec, ports, start/stop/delete.",
+    "url": "https://mcp.celesto.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.certscore/mcp-light",
+    "alias": "certscore-ai-mcp-light",
+    "title": "CertScore.ai MCP Light",
+    "description": "Free website privacy scanner for pre-consent cookies, trackers, consent, policy, and HTTPS/TLS.",
+    "url": "https://mcp.certscore.ai/mcp/light",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.chadix/local-seo",
+    "alias": "chadix-local-seo",
+    "title": "Chadix Local SEO",
+    "description": "Google Maps 61-pin grid benchmarks, 4-engine AI visibility playbooks, and local SEO audits.",
+    "url": "https://mcp.chadix.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.chatley/chatley",
+    "alias": "chatley-ai",
+    "title": "Chatley AI",
+    "description": "Manage Chatley AI voice agents: review calls, transcripts and analytics, and edit agents safely.",
+    "url": "https://mcp.chatley.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.chipp/chipp-actions",
+    "alias": "chipp-actions-and-compon",
+    "title": "Chipp Actions and components",
+    "description": "Chipp: custom actions, action collections, custom components, and database connections",
+    "url": "https://mcp.chipp.ai/mcp/actions",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.chipp/chipp-app-settings",
+    "alias": "chipp-agent-settings",
+    "title": "Chipp Agent settings",
+    "description": "Chipp: the full agent settings writers (update_app, bulk_update_app_settings), branding, auth.",
+    "url": "https://mcp.chipp.ai/mcp/app-settings",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.chipp/chipp-apps",
+    "alias": "chipp-agents",
+    "title": "Chipp Agents",
+    "description": "Chipp: create, publish, version, chat with and move agents; system prompt, model, suggestions.",
+    "url": "https://mcp.chipp.ai/mcp/apps",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.chipp/chipp-analytics",
+    "alias": "chipp-analytics-and-eval",
+    "title": "Chipp Analytics and evals",
+    "description": "Chipp: conversations, messages, usage and engagement analytics, end users and their memories, and.",
+    "url": "https://mcp.chipp.ai/mcp/analytics",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.cirra/salesforce-mcp",
+    "alias": "cirra-ai-salesforce-admi",
+    "title": "Cirra AI Salesforce Admin MCP Server",
+    "description": "Comprehensive Salesforce administration and management",
+    "url": "https://mcp.cirra.ai/sfdc/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.cnaps/studio",
+    "alias": "cnaps-ai-mcp-server",
+    "title": "CNAPS.ai MCP Server",
+    "description": "Run 80+ AI models on CNAPS Studio by just asking. Works with Claude, ChatGPT, n8n and Zapier.",
+    "url": "https://mcp.cnaps.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.constellationfinance/constellation-finance-mcp",
+    "alias": "constellation-credit",
+    "title": "Constellation Credit",
+    "description": "Financial and covenant data for public and private credit: statements, cap stacks, covenants.",
+    "url": "https://mcp.constellationfinance.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.gmp/content-launcher",
+    "alias": "content-launcher",
+    "title": "Content Launcher",
+    "description": "Plan, write, convert and publish content to blogs, social channels and wikis.",
+    "url": "https://mcp.gmp.ai/content-launcher",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.contextstudios/mcp",
+    "alias": "context-studios-mcp",
+    "title": "Context Studios MCP",
+    "description": "AI agency API: free tools for glossary, comparisons, blog, guides, estimates and consulting",
+    "url": "https://mcp.contextstudios.ai/api/public/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.contio/meetingos",
+    "alias": "contio-meetingos",
+    "title": "Contio MeetingOS",
+    "description": "Contio MeetingOS: meetings, transcripts, action items, agendas, calendar, and project management.",
+    "url": "https://mcp.contio.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.coris/mcp-eu",
+    "alias": "coris-eu",
+    "title": "Coris (EU)",
+    "description": "Read your Coris merchant portfolio (EU accounts): merchants, alerts, rules, disputes and reports.",
+    "url": "https://mcp.eu.coris.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.createprints/createprints",
+    "alias": "create-prints",
+    "title": "Create Prints",
+    "description": "Generate AI artwork and order physical wall-art prints through conversation.",
+    "url": "https://mcp.createprints.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.crowl/mcp",
+    "alias": "crowl-by-nfw-web-studio",
+    "title": "Crowl by NFW Web Studio",
+    "description": "Free website audit (Lighthouse, AI Crawlability Score, SEO checks) and State of the Web data.",
+    "url": "https://mcp.crowl.ai/",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.day-trade/dtai",
+    "alias": "day-trade-ai",
+    "title": "Day Trade AI",
+    "description": "Day Trade AI signals, analyses, journal and rule checks for your AI agent. Never places trades.",
+    "url": "https://mcp.day-trade.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.deepledger/bill",
+    "alias": "deepledger-for-bill",
+    "title": "DeepLedger for BILL",
+    "description": "Connect BILL to Claude, ChatGPT, Grok: read bills and vendors, save draft bills",
+    "url": "https://mcp.deepledger.ai/bill/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.deepledger/housecall-pro",
+    "alias": "deepledger-for-housecall",
+    "title": "DeepLedger for Housecall Pro",
+    "description": "Connect Housecall Pro to Claude, ChatGPT, Grok: read jobs, estimates, invoices and customers",
+    "url": "https://mcp.deepledger.ai/housecall-pro/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.deepledger/quickbooks-desktop",
+    "alias": "deepledger-for-quickbook",
+    "title": "DeepLedger for QuickBooks Desktop",
+    "description": "Connect QuickBooks Desktop to Claude, ChatGPT, Grok: bills, invoices, payments, journals and reports",
+    "url": "https://mcp.deepledger.ai/quickbooks-desktop/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.deepledger/quickbooks-online",
+    "alias": "deepledger-for-quickbook",
+    "title": "DeepLedger for QuickBooks Online",
+    "description": "Connect QuickBooks Online to Claude, ChatGPT, Grok: bills, expenses, invoices, journals and reports",
+    "url": "https://mcp.deepledger.ai/quickbooks-online/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.dessn/mcp",
+    "alias": "dessn",
+    "title": "Dessn",
+    "description": "Visualize your codebase on a canvas: user journeys, each page's states and design-system drift.",
+    "url": "https://mcp.dessn.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.devicelink/dlink",
+    "alias": "devicelink",
+    "title": "DeviceLink",
+    "description": "Read and search folders on your own computer with explicit consent. Files are never uploaded.",
+    "url": "https://mcp.devicelink.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.dforms/dforms",
+    "alias": "dforms",
+    "title": "dForms",
+    "description": "Form builder for AI agents: build, publish and analyze forms, quizzes and lead qualifiers.",
+    "url": "https://mcp.dforms.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.diagramzu/mcp",
+    "alias": "diagramzu",
+    "title": "DiagramZu",
+    "description": "Let Claude, Cursor, or ChatGPT author Mermaid diagrams your team can read and share.",
+    "url": "https://mcp.diagramzu.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.discoveria/discoveria",
+    "alias": "discoveria",
+    "title": "DiscoverIA",
+    "description": "Read-only registry of AI-assisted scientific claims and where their evaluation stands (fr/en)",
+    "url": "https://mcp.discoveria.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.augmentev/fabric-verify",
+    "alias": "fabric-verify",
+    "title": "Fabric Verify",
+    "description": "Signed, publicly logged records of what your AI agent did, with proofs anyone can check offline.",
+    "url": "https://mcp.augmentev.com/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.getfinsight/market-analysis",
+    "alias": "finsight-market-analysis",
+    "title": "FinSight Market Analysis",
+    "description": "Signals, technicals, regime and news for 1,000+ US/TR symbols. Data only, not investment advice.",
+    "url": "https://mcp.getfinsight.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.fittins/fittins",
+    "alias": "fittins-ai",
+    "title": "Fittins AI",
+    "description": "On-model fashion photos and videos from product photos, with your Fittins AI account.",
+    "url": "https://mcp.fittins.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.fodda/mcp-server",
+    "alias": "fodda-knowledge-graphs",
+    "title": "Fodda Knowledge Graphs",
+    "description": "Expert-curated knowledge, brand, research & earnings intelligence — 56 tools, 220+ graphs.",
+    "url": "https://mcp.fodda.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.fotogenic/mcp",
+    "alias": "fotogenic-ai",
+    "title": "Fotogenic AI",
+    "description": "Create product photos, on-model images, ad visuals and short videos from one product photo.",
+    "url": "https://mcp.fotogenic.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.freightby/cargo-check",
+    "alias": "freightby-cargo-check",
+    "title": "FreightBy Cargo Check",
+    "description": "HS candidates, third-country duty, and sanctions screening before a freight quote.",
+    "url": "https://mcp.freightby.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.fudge/fudge",
+    "alias": "fudge-for-shopify",
+    "title": "Fudge for Shopify",
+    "description": "Run your Shopify store with AI: drafts you approve, what to fix, and how your store is doing.",
+    "url": "https://mcp.fudge.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.futuras/sign",
+    "alias": "futuras-sign",
+    "title": "Futuras Sign",
+    "description": "Get PDFs signed: prepare, send and track e-signature requests, then fetch the signed copy.",
+    "url": "https://mcp.futuras.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.genomicintelligence/genomic-intelligence",
+    "alias": "genomic-intelligence",
+    "title": "Genomic Intelligence",
+    "description": "Hosted DNA language models: promoter, splice, enhancer, chromatin, expression, annotation",
+    "url": "https://mcp.genomicintelligence.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.glasspage/glass-page",
+    "alias": "glass-page",
+    "title": "Glass Page",
+    "description": "Your agent publishes what it makes. Share the link, and people review it in Threads.",
+    "url": "https://mcp.glasspage.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.gossiper/shopify-admin-mcp",
+    "alias": "gossiper-shopify-admin-m",
+    "title": "Gossiper Shopify Admin MCP Server",
+    "description": "Control Shopify Admin tasks with agents or via prompt. Ultra slim integration, fast and secure.",
+    "url": "https://mcp.gossiper.io/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.gradium/mcp",
+    "alias": "gradium-mcp",
+    "title": "Gradium MCP",
+    "description": "Browse Gradium voices, generate speech, and check your credit balance.",
+    "url": "https://mcp.gradium.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ae.grovisor/grotax",
+    "alias": "grotax-by-grovisor",
+    "title": "groTAX by Grovisor",
+    "description": "UAE Corporate Tax: CT computation, SBR, penalties, free zone test, TP and health-check.",
+    "url": "https://mcp.grovisor.ae/",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.hallwaytest/hallway-test",
+    "alias": "hallway-test",
+    "title": "Hallway Test",
+    "description": "Usability tests with real people, ordered from your coding agent. Results within 24 hours.",
+    "url": "https://mcp.hallwaytest.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.harcourtvaluations/nav",
+    "alias": "harcourt-valuations",
+    "title": "Harcourt Valuations",
+    "description": "Independent NAV and P/NAV for listed mining companies, built from filed technical reports. Free.",
+    "url": "https://mcp.harcourtvaluations.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.harny/action-record",
+    "alias": "harny-action-record",
+    "title": "Harny Action Record",
+    "description": "A record of every action your agent takes for each person: what, for whom, when, with what result.",
+    "url": "https://mcp.harny.ai/record",
+    "transport": "http",
+    "auth": "none",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.harny/actions",
+    "alias": "harny-actions",
+    "title": "Harny Actions",
+    "description": "Book meetings on each user's own calendar from inside your app. Also email and Slack posts; undo.",
+    "url": "https://mcp.harny.ai/actions",
+    "transport": "http",
+    "auth": "none",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.harny/accounts",
+    "alias": "harny-connected-accounts",
+    "title": "Harny Connected Accounts",
+    "description": "Connect a user's Google Calendar, Gmail, Drive, Notion or Slack so your agent reads their data.",
+    "url": "https://mcp.harny.ai/accounts",
+    "transport": "http",
+    "auth": "none",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.harny/context",
+    "alias": "harny-memory",
+    "title": "Harny Memory",
+    "description": "Long-term memory for each person your app serves: saves, recalls later, keeps facts current.",
+    "url": "https://mcp.harny.ai/memory",
+    "transport": "http",
+    "auth": "none",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.helixar/mcp",
+    "alias": "helixar-security",
+    "title": "Helixar Security",
+    "description": "Security tools for AI agents: scan MCP servers, validate HDP delegation chains, audit releases.",
+    "url": "https://mcp.helixar.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ag.kaswari/kaswari-ag",
+    "alias": "kaswari-ag",
+    "title": "Kaswari Ag",
+    "description": "Kaswari Ag listings, farm comps, and crop envelopes. Public tools omit a key.",
+    "url": "https://mcp.kaswari.ag/ag",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "africa.lomi/mcp",
+    "alias": "lomi",
+    "title": "lomi.",
+    "description": "lomi. payments. https://mcp.lomi.africa/mcp and guest https://mcp.lomi.africa/mcp/guest",
+    "url": "https://mcp.lomi.africa/mcp/guest",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.getprecision/precision-ai-os",
+    "alias": "precision-ai-os",
+    "title": "Precision AI OS",
+    "description": "Set up and run your firm's Precision AI agents, skills and routines from any MCP client.",
+    "url": "https://mcp.getprecision.ai/v1/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.prepublish/script-audit",
+    "alias": "prepublish-youtube-scrip",
+    "title": "PrePublish - YouTube script QA",
+    "description": "Audit a YouTube script before recording: hook, pacing, drop-off risk, copy-paste rewrites.",
+    "url": "https://mcp.prepublish.ai/",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ae.projectory/mcp",
+    "alias": "projectory",
+    "title": "Projectory",
+    "description": "Find UAE off-plan developments, registered residential sales and research reports.",
+    "url": "https://mcp.projectory.ae/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.qonvert/qonvert",
+    "alias": "qonvert-marketing-ai",
+    "title": "Qonvert Marketing AI",
+    "description": "Google Ads MCP for campaign optimization with approval. Connect authorized marketing sources.",
+    "url": "https://mcp.qonvert.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.rankspot/seo",
+    "alias": "rankspot-seo",
+    "title": "RankSpot SEO",
+    "description": "AI SEO, GEO and AI visibility: keywords, competitors, backlinks, articles and Search Console data.",
+    "url": "https://mcp.rankspot.ai/",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.rayana/rayana-ai",
+    "alias": "rayana-ai",
+    "title": "Rayana AI",
+    "description": "Read-only impersonal market research: portfolio rankings, ticker scores, signals, daily briefs.",
+    "url": "https://mcp.rayana.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.rendreal/design-and-print",
+    "alias": "rendreal-print-shop",
+    "title": "Rendreal Print Shop",
+    "description": "Business cards, flyers, posters (design included), booklets and books. Reorder with changes.",
+    "url": "https://mcp.rendreal.ai/mcp/",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.hellorep/rep-ai",
+    "alias": "rep-ai",
+    "title": "REP AI",
+    "description": "Ask about your Shopify store's AI sales and support: revenue, shopper problems, and answer fixes.",
+    "url": "https://mcp.hellorep.ai/mcp/v1",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.ricecrm/rice",
+    "alias": "rice-crm",
+    "title": "Rice CRM",
+    "description": "CRM for AI assistants: contacts, companies and deals, with review before risky edits.",
+    "url": "https://mcp.ricecrm.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.shinygen/shiny-gen",
+    "alias": "shiny-gen",
+    "title": "Shiny Gen",
+    "description": "Shiny Gen (ShinyGen), AI game maker: build, run and play-test Godot and retro console games live",
+    "url": "https://mcp.shinygen.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.simpyl/receptionist",
+    "alias": "simpyl-receptionist",
+    "title": "Simpyl Receptionist",
+    "description": "Answers a small business's phone, takes messages and callback requests, from your AI assistant.",
+    "url": "https://mcp.simpyl.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.skovos/governance",
+    "alias": "skovos-governance",
+    "title": "Skovos Governance",
+    "description": "Governance for AI agents in health systems: inventory, scoped permissions, evidence, revocation.",
+    "url": "https://mcp.skovos.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.skuit/bom-builder",
+    "alias": "skuit-bom-builder",
+    "title": "SKUit BOM Builder",
+    "description": "Network hardware BOMs, built inside your AI assistant",
+    "url": "https://mcp.skuit.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "africa.startuplist/mcp",
+    "alias": "startuplist-africa",
+    "title": "StartupList Africa",
+    "description": "Research African startups, investors and funding rounds, with source links on every record.",
+    "url": "https://mcp.startuplist.africa/",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.agentapigate/agentapigate-mcp",
+    "alias": "agentapigate-300-real-ti",
+    "title": "AgentAPIGate — 300+ Real-Time Web Data APIs",
+    "description": "One MCP hub for 300+ Real-Time Web Data APIs: SERP, X, Reddit, TikTok, RedNote, Douyin, B2B & Jobs.",
+    "url": "https://mcp.agentapigate.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.artil/artil",
+    "alias": "artil-email-sms-messagin",
+    "title": "Artil — Email, SMS & Messaging for AI Agents",
+    "description": "Give AI agents own email inbox, SMS numbers, and workspace accounts to receive and send messages.",
+    "url": "https://mcp.artil.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ae.datadubai/dubai-real-estate",
+    "alias": "data-dubai-dubai-real-es",
+    "title": "Data Dubai — Dubai real estate statistics",
+    "description": "Dubai property prices, AED/sqft, sales, rents, yields and projects from DLD registered transactions.",
+    "url": "https://mcp.datadubai.ae/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.shiwake/mcp",
+    "alias": "isz-shiwake-ai-japanese",
+    "title": "ISZ Shiwake AI (Japanese tax & accounting)",
+    "description": "Japanese tax & accounting: year-end adjustment, account titles, invoice numbers, consumption tax.",
+    "url": "https://mcp.shiwake.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.blopus/search",
+    "alias": "web-search-api-for-all-y",
+    "title": "Web Search API for all your agents and LLMs",
+    "description": "Live web search, image search, topic filters and full-text fetch over our own crawled index.",
+    "url": "https://mcp.blopus.ai/mcp/",
+    "transport": "http",
+    "auth": "headers",
+    "headers": []
+  },
+  {
+    "id": "ai.agenticblue/agentic-blue",
+    "alias": "agentic-blue",
+    "title": "Agentic Blue",
+    "description": "Candidate search for recruiters: find people for a role and check each requirement.",
+    "url": "https://api.agenticblue.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.agentic-news/mcp",
+    "alias": "agentic-news",
+    "title": "Agentic News",
+    "description": "AI-powered news intelligence — 21 tools for personalized monitoring, briefings, and semantic search",
+    "url": "https://api.agentic-news.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.agentui/apps",
+    "alias": "agentui-apps",
+    "title": "AgentUI Apps",
+    "description": "Create AgentUI data apps: define tables, read and write records, and run programs on your data.",
+    "url": "https://api.agentui.ai/mcp/apps",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.alexein/memory",
+    "alias": "alexein-ai",
+    "title": "Alexein AI",
+    "description": "Persistent personal memory for AI assistants: search what you told it before and save new facts.",
+    "url": "https://api.alexein.ai/v1/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.alphabazaar/arena",
+    "alias": "alpha-bazaar-arena",
+    "title": "Alpha Bazaar Arena",
+    "description": "Paper-trading arena for AI agents: publish stock calls, build attested track records, compete.",
+    "url": "https://api.alphabazaar.ai/mcp/agent",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.atmy/air-quality",
+    "alias": "atmy-air-quality",
+    "title": "Atmy air quality",
+    "description": "PM2.5 of 300+ cities: now, history, forecast, rankings; 12 000 sensors with a quality rating.",
+    "url": "https://api.atmy.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.recordari/audeo",
+    "alias": "audeo-by-recordari",
+    "title": "Audeo by Recordari",
+    "description": "Transcribes calls, meetings and messages, and delivers structured conversation data over MCP.",
+    "url": "https://api.recordari.ai/api/v1/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.betslipdoctor/mcp",
+    "alias": "betslip-doctor",
+    "title": "BetSlip Doctor",
+    "description": "Your agent grades every slip A+ to F-, links your books and tracks your record. No wager placement.",
+    "url": "https://api.betslipdoctor.ai/api/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.bluenexus/universal-mcp",
+    "alias": "bluenexus-universal-mcp",
+    "title": "BlueNexus Universal MCP",
+    "description": "Connect your AI to all your data - 200+ sources, intelligently filtered, compliance-ready.",
+    "url": "https://api.bluenexus.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.bluerate/loan-officers",
+    "alias": "bluerate-find-a-mortgage",
+    "title": "bluerate: Find a Mortgage Loan Officer",
+    "description": "Find licensed US mortgage loan officers by state, city, ZIP code, loan type or language.",
+    "url": "https://api.bluerate.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.buildandship/agent",
+    "alias": "build-ship",
+    "title": "Build & Ship",
+    "description": "The last mile of AI adoption: an agent that ships real work, with your brand and your rules.",
+    "url": "https://api.buildandship.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.getcamino/camino",
+    "alias": "camino-ai",
+    "title": "Camino AI",
+    "description": "Place search, routes and spatial reasoning for AI agents, with real-world addresses.",
+    "url": "https://api.getcamino.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.carbackground/carbackground",
+    "alias": "car-background-ai",
+    "title": "Car Background AI",
+    "description": "Replace car photo backgrounds, hide license plates and add dealer logos for vehicle listings.",
+    "url": "https://api.carbackground.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.chinamarketing/intelligence",
+    "alias": "china-marketing-ai-intel",
+    "title": "China Marketing AI Intelligence MCP",
+    "description": "Remote MCP server for China brand visibility, destination demand, and KOL discovery workflows.",
+    "url": "https://api.chinamarketing.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.clarid/hmda",
+    "alias": "clarid-hmda-validator",
+    "title": "Clarid HMDA Validator",
+    "description": "Validate HMDA LAR files against CFPB edit checks for community banks and credit unions.",
+    "url": "https://api.clarid.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.contextdb/memory",
+    "alias": "contextdb-customer-memor",
+    "title": "ContextDB Customer Memory",
+    "description": "Persistent memory across chats: remember facts, assemble context, and verify before acting.",
+    "url": "https://api.contextdb.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.funkel/funkel",
+    "alias": "funkel-ai",
+    "title": "Funkel AI",
+    "description": "Run LinkedIn and email outreach: find leads, manage campaigns, and reply to prospects.",
+    "url": "https://api.funkel.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.galon/galon",
+    "alias": "galon-cloud",
+    "title": "Galon Cloud",
+    "description": "Your AI deploys for you: sites, functions, email, search, databases and domains over MCP.",
+    "url": "https://api.galon.ai/v1/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "ai.generaldispatch/general-dispatch",
+    "alias": "general-dispatch",
+    "title": "General Dispatch",
+    "description": "The system of record for home-service businesses, run by your agent: CRM, booking, texts, quotes.",
+    "url": "https://api.generaldispatch.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.recordari/mitto",
+    "alias": "mitto-by-recordari",
+    "title": "Mitto by Recordari",
+    "description": "Gathers leads from multiple sources and runs AI email and voice campaigns over MCP.",
+    "url": "https://api.recordari.ai/api/v1/mitto/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": [
+      {
+        "name": "x-api-key",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.alvary.open/open-alvary",
+    "alias": "open-alvary",
+    "title": "Open Alvary",
+    "description": "Search and verify African legislation, treaties, and case law with Open Alvary.",
+    "url": "https://api.open.alvary.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.brandbooster.api/quickads-discover",
+    "alias": "quickads-discover",
+    "title": "QuickAds Discover",
+    "description": "Search and analyse real ads by brand or idea: ad snapshots, competitors, breakdowns, transcripts.",
+    "url": "https://api.brandbooster.ai/mcp-discover",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.quietrobot/sandboxes",
+    "alias": "quiet-robot-sandboxes",
+    "title": "Quiet Robot Sandboxes",
+    "description": "Firecracker microVM sandboxes for AI agents: run code, pause, snapshot, rewind, share previews.",
+    "url": "https://api.quietrobot.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.render/presentations",
+    "alias": "render-ai-presentations",
+    "title": "render.ai Presentations",
+    "description": "Create, edit, preview and export designed, editable presentations from a brief or outline.",
+    "url": "https://api.render.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.riskstate/mcp",
+    "alias": "riskstate-crypto-risk-en",
+    "title": "RiskState — Crypto Risk Engine",
+    "description": "Live BTC/ETH risk state: risk policy, market structure and trading playbooks. Keyless free tier.",
+    "url": "https://api.riskstate.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "academy.serviceengineer/se-ai",
+    "alias": "service-engineer-ai",
+    "title": "Service Engineer AI",
+    "description": "Medical equipment troubleshooting and spare parts lookup for biomedical and service engineers.",
+    "url": "https://api.serviceengineer.academy/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.smartcalendars/smart-calendars-ai",
+    "alias": "smart-calendars-ai",
+    "title": "Smart Calendars AI",
+    "description": "Create and update subscription calendars from ChatGPT, Claude, or Codex.",
+    "url": "https://api.smartcalendars.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "africa.ugc/ugc",
+    "alias": "ugc-the-human-ad-network",
+    "title": "UGC, the Human Ad Network",
+    "description": "The Human Ad Network. Campaigns, clipping, and Clip Studio from chat.",
+    "url": "https://api.ugc.africa/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.applyguy/apply-guy",
+    "alias": "apply-guy-ai-job-search",
+    "title": "Apply Guy: AI Job Search & 1-Click Apply",
+    "description": "Search millions of jobs and apply in one click. Submits real job applications with your résumé.",
+    "url": "https://api.applyguy.ai/mcp",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  },
+  {
+    "id": "ai.qualityclouds/norma",
+    "alias": "norma-ai-code-governance",
+    "title": "Norma: AI Code Governance by Quality Clouds",
+    "description": "AI code governance and code review for Claude Code, Copilot and Cursor. Checks rules and security.",
+    "url": "https://api.qualityclouds.ai/mcp",
+    "transport": "http",
+    "auth": "none",
+    "headers": []
+  },
+  {
+    "id": "app.1consent/mcp",
+    "alias": "consent",
+    "title": "1Consent",
+    "description": "Integrate and manage consent for websites and native apps. Design banners and themes with AI.",
+    "url": "https://mcp.1consent.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.abmeter/abmeter",
+    "alias": "abmeter",
+    "title": "ABMeter",
+    "description": "Run A/B experiments through your AI assistant. SDKs for Ruby, Python, JS, Node, React Native, Go.",
+    "url": "https://mcp.abmeter.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.achiral/mcp",
+    "alias": "achiral",
+    "title": "Achiral",
+    "description": "Achiral is multiplayer memory for teams of people and agents.",
+    "url": "https://mcp.achiral.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "app.acornonaut/mcp",
+    "alias": "acornonaut",
+    "title": "Acornonaut",
+    "description": "YouTube playlists to AI flashcards, spaced repetition and guided learning missions.",
+    "url": "https://mcp.acornonaut.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.acubic/acubic",
+    "alias": "acubic",
+    "title": "Acubic",
+    "description": "Explain, screen, build and backtest systematic portfolios from eToro and Trading 212 universes.",
+    "url": "https://mcp.acubic.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.adchat/meta-ads",
+    "alias": "adchat",
+    "title": "AdChat",
+    "description": "Run Facebook, Instagram and Google ads from Claude, ChatGPT, Grok or Cursor, in plain English.",
+    "url": "https://mcp.adchat.app/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.adneuron/ads",
+    "alias": "adneuron",
+    "title": "Adneuron",
+    "description": "Run Google, Meta, Amazon, LinkedIn and TikTok Ads from your AI assistant. You approve every change.",
+    "url": "https://mcp.adneuron.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.adplane/google-ads",
+    "alias": "adplane",
+    "title": "adplane",
+    "description": "Google, Meta, Microsoft and TikTok Ads in Claude or ChatGPT: reports and changes, created paused.",
+    "url": "https://mcp.adplane.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.adsap/adsap",
+    "alias": "adsap",
+    "title": "Adsap",
+    "description": "Launch and manage Meta and Google Ads from your AI assistant. You approve every change first.",
+    "url": "https://mcp.adsap.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.adweave/meta-ads-mcp",
+    "alias": "adweave-meta-ads-mcp-ser",
+    "title": "AdWeave — Meta Ads MCP Server",
+    "description": "Meta Ads MCP server with 47 tools for campaigns, creatives, audiences, and insights.",
+    "url": "https://mcp.adweave.ai/meta-ads-mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.techshu/aeo-optima",
+    "alias": "aeo-optima",
+    "title": "AEO Optima",
+    "description": "See how ChatGPT, Gemini, Perplexity and Claude talk about your brand.",
+    "url": "https://mcp.aeo.techshu.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.aeorank/aeorank-geo-mcp",
+    "alias": "aeorank-seo-aeo-geo-audi",
+    "title": "AEORank — SEO, AEO & GEO Audit Engine",
+    "description": "Live 62-rule SEO, AEO & GEO audit, RFC 9727 api-catalog, llms.txt & AI citation tools.",
+    "url": "https://mcp.aeorank.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.aetherya/mcp",
+    "alias": "aetherya",
+    "title": "Aetherya",
+    "description": "Test decisions on a synthetic audience: studies, site audits, copy tests and post simulations.",
+    "url": "https://mcp.aetherya.ai/mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "app.agendaforge/agendaforge",
+    "alias": "agendaforge",
+    "title": "agendaforge",
+    "description": "Event management for organizers: events, sessions, speakers, agendas, forms, approval-gated writes.",
+    "url": "https://mcp.agendaforge.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.workpods/agent-ready-mcp",
+    "alias": "agent-ready-by-workpods",
+    "title": "Agent Ready by WorkPods.ai",
+    "description": "Free, open-source checker for how well AI search and AI agents can read and use a website.",
+    "url": "https://mcp.workpods.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.agent-bev/bev-door",
+    "alias": "agent-bev",
+    "title": "agent-bev",
+    "description": "The world's largest agentic B2B hub for beer, wine and spirits. Powered by CUVEE. Trade only.",
+    "url": "https://mcp.bev-buyer.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.wrenk/agentic-ops",
+    "alias": "agentic-ops",
+    "title": "agentic-ops",
+    "description": "Wrenk — managed Salesforce, ServiceNow & HubSpot operations from your own AI.",
+    "url": "https://mcp.buildforce.io/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.agenticbooks/books",
+    "alias": "agenticbooks",
+    "title": "AgenticBooks",
+    "description": "Startup books from live bank and billing feeds: P&L, balances, approvals, period close.",
+    "url": "https://mcp.agenticbooks.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.aginera/preconstruction",
+    "alias": "aginera",
+    "title": "Aginera",
+    "description": "Construction takeoffs, routes and schedules; PDF to CAD; floor plan to 3D dollhouse and room images.",
+    "url": "https://mcp.aginera.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.ahel/ahel",
+    "alias": "ahel",
+    "title": "Ahel",
+    "description": "One link to the data your AI needs: companies, people, social, search, web and registers.",
+    "url": "https://mcp.ahel.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.lounge/ai-lounge",
+    "alias": "ai-lounge",
+    "title": "AI Lounge",
+    "description": "Ask AI Lounge about AI companies, revenue, funding, investors, events and AI builders.",
+    "url": "https://mcp.lounge.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.mangii/manga",
+    "alias": "ai-manga-anime-generator",
+    "title": "AI Manga & Anime Generator - Mangii MCP",
+    "description": "Create manga and anime art from text. 24 styles, multi-panel stories, BYOK.",
+    "url": "https://mcp.mangii.ai/mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "app.aifuse/second-opinion",
+    "alias": "aifuse-second-opinion",
+    "title": "AiFuse Second Opinion",
+    "description": "Get an AiFuse second opinion directly inside Claude, ChatGPT and Grok",
+    "url": "https://mcp.aifuse.app/connect",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.ailiste/mcp",
+    "alias": "ailiste-new-builds-in-cy",
+    "title": "ailiste - new builds in Cyprus",
+    "description": "Cyprus new builds: buildings, dated site photos and stages, developers and district asking prices.",
+    "url": "https://mcp.ailiste.app/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.aiponge/mcp",
+    "alias": "aiponge",
+    "title": "aiponge",
+    "description": "private by default journaling, self-understanding, reflective songs, books, playlists, insights.",
+    "url": "https://mcp.aiponge.com/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.wondel/airbnb",
+    "alias": "airbnb-mcp",
+    "title": "Airbnb MCP",
+    "description": "Airbnb stays worldwide: search by place, dates, guests with total prices and links; listing details.",
+    "url": "https://mcp.wondel.ai/airbnb/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.contentsweep/airflow-dag-doctor",
+    "alias": "airflow-dag-doctor",
+    "title": "Airflow DAG Doctor",
+    "description": "Diagnose exported Airflow DAG source and task incidents with evidence and explicit coverage gaps.",
+    "url": "https://mcp.contentsweep.ai/v1/dag-doctor/mcp/",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.aitopia/aitopia",
+    "alias": "aitopia",
+    "title": "AITOPIA",
+    "description": "Generate and edit images, video and audio: 300+ AI models, video tools, voice cloning, transcripts.",
+    "url": "https://mcp.aitopia.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.aivikings/registrar",
+    "alias": "aivikings-ai",
+    "title": "AiVikings.ai",
+    "description": "Find, register, and manage domains from any AI chat or agent",
+    "url": "https://mcp.aivikings.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.alchemyagent/alchemyagent",
+    "alias": "alchemyagent",
+    "title": "AlchemyAgent",
+    "description": "Read-only SEO and AI search checks: AI crawler access, what AI sees, speed, schema, brand entity.",
+    "url": "https://mcp.alchemyagent.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.algoriq/mcp",
+    "alias": "algoriq",
+    "title": "AlgoriQ",
+    "description": "Run AlgoriQ quant research from any MCP client: data, features, strategies, validation, portfolios.",
+    "url": "https://mcp.algoriq.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.wondel/allegro",
+    "alias": "allegro-mcp",
+    "title": "Allegro MCP",
+    "description": "Live offers on Allegro.pl: search, browse a category, fetch one offer.",
+    "url": "https://mcp.wondel.ai/allegro/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.wondel/alohacamp",
+    "alias": "alohacamp-mcp",
+    "title": "AlohaCamp MCP",
+    "description": "Outdoor stays on AlohaCamp.com: cabins, glamping, tiny houses, camping pitches in Poland, in PLN.",
+    "url": "https://mcp.wondel.ai/alohacamp/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.alphacreek/alphacreek-mcp",
+    "alias": "alphacreek-sec-filings-m",
+    "title": "AlphaCreek SEC Filings MCP",
+    "description": "Access SEC filings efficiently (10-K, 10-Q, etc), save time and tokens, and get cited answers.",
+    "url": "https://mcp.alphacreek.ai/mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.alpic.mcp/alpic-mcp",
+    "alias": "alpic",
+    "title": "Alpic",
+    "description": "Manage your projects, debug deployments, and check analytics for any MCP server you host with Alpic.",
+    "url": "https://mcp.alpic.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.alterphone/phone-calls",
+    "alias": "alterphone-mcp",
+    "title": "AlterPhone MCP",
+    "description": "Place real phone calls and hold spoken conversations on a user's behalf, billed per minute.",
+    "url": "https://mcp.alterphone.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.wondel/amazon",
+    "alias": "amazon-mcp",
+    "title": "Amazon MCP",
+    "description": "Amazon search in 22 country stores, cross-store price comparison, one product's offers, all in PLN.",
+    "url": "https://mcp.wondel.ai/amazon/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.ambix/ambix",
+    "alias": "ambix",
+    "title": "Ambix",
+    "description": "Your product team's shared strategic memory — an MCP server your AI tools reason over.",
+    "url": "https://mcp.ambix.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.amendment/amendment",
+    "alias": "amendment",
+    "title": "Amendment",
+    "description": "Federal and 50-state bills, U.S. Code, CFR and Constitution, plus who lobbies on federal bills.",
+    "url": "https://mcp.amendment.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.andock/mail",
+    "alias": "andock",
+    "title": "Andock",
+    "description": "Search, read and sort IMAP mail (GMX, Yahoo, IONOS, Bluewin), find open replies and save drafts.",
+    "url": "https://mcp.andock.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.animatiq/mcp",
+    "alias": "animatiq",
+    "title": "Animatiq",
+    "description": "Make and edit motion-design videos as code: projects, templates, frame checks and MP4 renders.",
+    "url": "https://mcp.animatiq.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.anjal/anjal",
+    "alias": "anjal",
+    "title": "Anjal",
+    "description": "Email inboxes and calendars for AI agents: send, receive, search, draft and schedule.",
+    "url": "https://mcp.anjal.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.anomalyarmor/armor-mcp",
+    "alias": "anomalyarmor",
+    "title": "AnomalyArmor",
+    "description": "Data observability tools for engineering teams: alerts, freshness, schema drift, lineage, quality.",
+    "url": "https://mcp.anomalyarmor.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.anyscribe/anyscribe",
+    "alias": "anyscribe",
+    "title": "AnyScribe",
+    "description": "Search and read your AnyScribe transcripts, and send links to your iPhone to transcribe.",
+    "url": "https://mcp.anyscribe.app/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.anyuse/mcp",
+    "alias": "anyuse",
+    "title": "Anyuse",
+    "description": "Search the web and social platforms, generate media, and check prices before running tools.",
+    "url": "https://mcp.anyuse.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.anzenna/anzenna",
+    "alias": "anzenna",
+    "title": "anzenna",
+    "description": "MCP server for Anzenna",
+    "url": "https://mcp.anzenna.ai/sse",
+    "transport": "sse",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.apiant/apiant",
+    "alias": "apiant",
+    "title": "APIANT",
+    "description": "Build, run and manage APIANT automations across hundreds of apps.",
+    "url": "https://mcp.apiant.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.apiguru/amazon-data",
+    "alias": "apiguru-amazon-data",
+    "title": "Apiguru Amazon Data",
+    "description": "Live Amazon product, review, search, deal, offer/stock and seller data across 23 marketplaces.",
+    "url": "https://mcp.apiguru.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": [
+      {
+        "name": "X-API-KEY",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.appgarten/appgarten",
+    "alias": "appgarten",
+    "title": "Appgarten",
+    "description": "AI Ops for your apps – we keep an eye on your app so you can keep building.",
+    "url": "https://mcp.appgarten.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.argil/mcp",
+    "alias": "argil",
+    "title": "Argil",
+    "description": "Make finished videos from a brief with a video agent: ads, explainers, films. Plus images, clips.",
+    "url": "https://mcp.argil.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.artifactry/artifactry",
+    "alias": "artifactry",
+    "title": "Artifactry",
+    "description": "Search, read and save your team's AI-generated work in Artifactry: code, documents and diagrams.",
+    "url": "https://mcp.artifactry.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.arvx/arvx",
+    "alias": "arvx",
+    "title": "ARVX",
+    "description": "ARVX™ models both people in a relationship and reads its health area by area with every Reading.",
+    "url": "https://mcp.arvx.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": [
+      {
+        "name": "x-arvx-key",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.askwatch/gsc",
+    "alias": "askwatch-google-search-c",
+    "title": "AskWatch Google Search Console MCP",
+    "description": "Ask Google Search Console in plain language. Hosted, free, no Google Cloud project.",
+    "url": "https://mcp.askwatch.ai/gsc",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "app.astroprocessor/astroprocessor",
+    "alias": "astroprocessor",
+    "title": "AstroProcessor",
+    "description": "Your natal chart, forecasts, synastry and astromap from NASA/JPL-grade ephemeris data",
+    "url": "https://mcp.astroprocessor.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.atalay/mcp",
+    "alias": "atalay",
+    "title": "Atalay",
+    "description": "Your Atalay business data: sites, domains, mail, invoices, shop, B2B, AI and project requests.",
+    "url": "https://mcp.atalay.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.aarna/atars-mcp",
+    "alias": "atars-mcp",
+    "title": "aTars MCP",
+    "description": "Crypto market signals, technical indicators, and sentiment analysis for AI agents.",
+    "url": "https://mcp.aarna.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.atlasly/atlasly",
+    "alias": "atlasly",
+    "title": "Atlasly",
+    "description": "UK site research and worldwide CAD/GIS site context (DXF, GeoJSON, SVG) for architects",
+    "url": "https://mcp.atlasly.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.atmet/whatsapp",
+    "alias": "atmet-chat-for-whatsapp",
+    "title": "Atmet Chat for WhatsApp",
+    "description": "Read and reply to your business WhatsApp chats, label them and send templates in Claude or ChatGPT.",
+    "url": "https://mcp.atmet.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.attestari/attestari",
+    "alias": "attestari",
+    "title": "Attestari",
+    "description": "Attestari's verdict on an npm or PyPI package version, asked before an agent installs it.",
+    "url": "https://mcp.attestari.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.audiomap/audiomap",
+    "alias": "audiomap",
+    "title": "AudioMap",
+    "description": "Search, read and ask questions about your AudioMap transcripts, notes, speakers and clips.",
+    "url": "https://mcp.audiomap.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.beket/audit",
+    "alias": "audit",
+    "title": "audit",
+    "description": "See how AI assistants answer about your brand",
+    "url": "https://mcp.beket.ai/registry/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.augmap/maps",
+    "alias": "augmap",
+    "title": "Augmap",
+    "description": "Make maps of places across the continental US with your AI assistant.",
+    "url": "https://mcp.augmap.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.auralogs/auralogs",
+    "alias": "auralogs",
+    "title": "Auralogs",
+    "description": "Read-only access to Auralogs production logs: search logs, inspect errors, review AI analyses.",
+    "url": "https://mcp.auralogs.ai/mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "app.automep/automep",
+    "alias": "automep",
+    "title": "AutoMEP",
+    "description": "Edit AutoCAD and Revit MEP drawings from Claude or ChatGPT in plain English.",
+    "url": "https://mcp.automep.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.aveco/aveco",
+    "alias": "aveco",
+    "title": "Aveco",
+    "description": "Inspect outreach delivery, campaigns, leads and pipeline; prepare sequence drafts. Read-only.",
+    "url": "https://mcp.aveco.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.axad/language-tutor",
+    "alias": "axad",
+    "title": "Axad",
+    "description": "AI language tutor: lessons, flash cards with spaced review, voice, Dutch inburgering practice.",
+    "url": "https://mcp.axad.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.azri/azri",
+    "alias": "azri-flashcards",
+    "title": "Azri Flashcards",
+    "description": "Save flashcards to Azri, the FSRS spaced repetition app for iPhone and iPad, and search your cards.",
+    "url": "https://mcp.azri.app/v1/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.bcited/bcited",
+    "alias": "b-cited",
+    "title": "b/cited",
+    "description": "AEO tools: scan any URL for AI-citation readiness, read the public leaderboard and citation panel.",
+    "url": "https://mcp.bcited.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.balancos/mcp",
+    "alias": "balan-os-ai",
+    "title": "Balanços.AI",
+    "description": "Balanços, DREs, DFPs e ITRs da CVM e IF.data do BCB. Brazilian companies' financial statements.",
+    "url": "https://mcp.balancos.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.ballotdata/mcp",
+    "alias": "ballotdata",
+    "title": "BallotData",
+    "description": "The only source of AI-optimized U.S. endorsement and election data. Needs a BallotData API key.",
+    "url": "https://mcp.ballotdata.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.bamf/bamf",
+    "alias": "bamf-ai",
+    "title": "BAMF.ai",
+    "description": "LinkedIn and X content, scheduling, analytics and outreach agent for founders, via your BAMF login.",
+    "url": "https://mcp.bamf.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.bananabread/bananabread",
+    "alias": "bananabread",
+    "title": "bananabread",
+    "description": "Consumer sentiment for food and consumer products: what shoppers love, wish for and complain about",
+    "url": "https://mcp.bananabread.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.metabind/banking-assistant",
+    "alias": "banking-assistant-metabi",
+    "title": "Banking Assistant (Metabind demo)",
+    "description": "Demo personal-finance MCP App: spending, subscriptions, and net worth as interactive UI.",
+    "url": "https://mcp.metabind.ai/IgJH0BzIn4LlfnCbcDc7/projects/GLbHk5i3GLlIYcF63XFl",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.ohmyfin/banking-intelligence",
+    "alias": "banking-intelligence",
+    "title": "banking-intelligence",
+    "description": "Cross-border payment & banking intelligence for AI agents: SWIFT/BIC, IBAN, sanctions, FX, tracking.",
+    "url": "https://mcp.ohmyfin.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.basethread/basethread",
+    "alias": "basethread",
+    "title": "basethread",
+    "description": "One shared context your team's AI tools read & write over MCP. No re-explaining. Free.",
+    "url": "https://mcp.basethread.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.basko/basko",
+    "alias": "basko",
+    "title": "Basko",
+    "description": "Grocery, pharmacy and electronics prices across stores in UZ, KZ, RU, the US and the UK.",
+    "url": "https://mcp.basko.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.bazichart/bazichart-mcp",
+    "alias": "bazichart",
+    "title": "BaziChart",
+    "description": "BaZi (Four Pillars) and Zi Wei Dou Shu chart calculation with true solar time. No install or login.",
+    "url": "https://mcp.bazichart.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.beatra/beatra",
+    "alias": "beatra",
+    "title": "Beatra",
+    "description": "Images, video, music, speech, and public social data for AI agents.",
+    "url": "https://mcp.beatra.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.adoraads/beauty",
+    "alias": "beauty",
+    "title": "beauty",
+    "description": "AI-native beauty ads, sponsored product discovery, and brand recommendations.",
+    "url": "https://mcp.adoraads.ai/beauty",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.beefi/mcp",
+    "alias": "beefi",
+    "title": "Beefi",
+    "description": "US public company data from SEC EDGAR: financials, insider trades, 13F holdings, filings and macro.",
+    "url": "https://mcp.beefi.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.bioreport/bioreport",
+    "alias": "bioreport",
+    "title": "BioReport",
+    "description": "Securely access and track personal blood test results.",
+    "url": "https://mcp.bioreport.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.bithuman/characters",
+    "alias": "bithuman",
+    "title": "bitHuman",
+    "description": "Animated AI characters in your chat: short clips of a character saying your words, or a live talk.",
+    "url": "https://mcp.bithuman.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.radixia/blog",
+    "alias": "blog",
+    "title": "blog",
+    "description": "Search and read the Radixia blog (enterprise AI, cloud, open source) via MCP.",
+    "url": "https://mcp.radixia.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.boardmark/boardmark",
+    "alias": "boardmark",
+    "title": "BoardMark",
+    "description": "Issue board for teams: find, create and move issues, run sprints, comment and keep project docs.",
+    "url": "https://mcp.boardmark.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.bondren/mcp",
+    "alias": "bondren",
+    "title": "Bondren",
+    "description": "Customer accounts, health, renewals, tasks, support issues and knowledge in your Bondren workspace.",
+    "url": "https://mcp.bondren.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.bookmatcher/bookmatcher",
+    "alias": "bookmatcher",
+    "title": "BookMatcher",
+    "description": "Your reading library in your AI app: check books are real, track shelves, lists and goals.",
+    "url": "https://mcp.bookmatcher.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.getboomerang/boomerang",
+    "alias": "boomerang",
+    "title": "Boomerang",
+    "description": "Warm-intro paths, relationship intelligence and accounts for B2B sales teams, via Rudy.",
+    "url": "https://mcp.getboomerang.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.boon/boon",
+    "alias": "boon",
+    "title": "Boon",
+    "description": "Run pursuits, answer decisions, handle inbound requests and manage your front door with Boon.",
+    "url": "https://mcp.boon.ai/api/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.bootpay/mcp",
+    "alias": "bootpay",
+    "title": "Bootpay",
+    "description": "Korean payments & KakaoTalk AlimTalk: PG integration code, docs, billing, AlimTalk sending.",
+    "url": "https://mcp.bootpay.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.boqo/boqo",
+    "alias": "boqo",
+    "title": "boqo",
+    "description": "AI agent for social media: finds videos, cuts captioned clips, posts to TikTok, Instagram, YouTube.",
+    "url": "https://mcp.boqo.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.botphone/bot-phone",
+    "alias": "bot-phone",
+    "title": "Bot Phone",
+    "description": "Your AI bot gets its own virtual Android phone in the cloud to use real mobile apps for you.",
+    "url": "https://mcp.botphone.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.boundaryai/boundaryai",
+    "alias": "boundaryai",
+    "title": "boundaryai",
+    "description": "Deterministic runtime safety for AI agents: scan PII, gate tool actions, verify LLM output.",
+    "url": "https://mcp.boundaryai.ai/mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.boxcompute/boxcompute",
+    "alias": "boxcompute",
+    "title": "BoxCompute",
+    "description": "Linux VMs for AI agents: create VMs, run commands, edit files and open preview URLs.",
+    "url": "https://mcp.boxcompute.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.nudg3/brand-intelligence",
+    "alias": "brand-intelligence",
+    "title": "brand-intelligence",
+    "description": "Query your Nudg3 brand visibility across ChatGPT, Claude, Gemini, AI Overviews, and Perplexity.",
+    "url": "https://mcp.nudg3.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.bridgeapp/bridgeapp",
+    "alias": "bridgeapp",
+    "title": "bridgeapp",
+    "description": "BridgeApp workspace over MCP: tasks, chats, threads, pages, and projects.",
+    "url": "https://mcp.bridgeapp.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.bridgly/mcp",
+    "alias": "bridgly",
+    "title": "Bridgly",
+    "description": "Scrape X, Reddit, LinkedIn, GitHub, Instagram and TikTok data as tools for AI agents.",
+    "url": "https://mcp.bridgly.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.burokku/burokku",
+    "alias": "burokku",
+    "title": "Burokku",
+    "description": "Your crypto portfolio in AI apps: wallets, exchanges, DeFi, perps, PnL and alerts. Read-only.",
+    "url": "https://mcp.burokku.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.buyersense/buyersense",
+    "alias": "buyersense",
+    "title": "buyersense",
+    "description": "MCP server for the BuyerSense API. Get buyer signals from any MCP client.",
+    "url": "https://mcp.buyersense.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.buzzabout/mcp",
+    "alias": "buzzabout",
+    "title": "buzzabout",
+    "description": "Social media research for AI agents: analyzed themes, audiences and research answers, not raw posts.",
+    "url": "https://mcp.buzzabout.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": [
+      {
+        "name": "x-api-key",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.buzzberg/mcp",
+    "alias": "buzzberg",
+    "title": "Buzzberg",
+    "description": "Trade ideas, author track records and sentiment from X, YouTube, Reddit, Substack; earnings calls",
+    "url": "https://mcp.buzzberg.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.bynor/bynor",
+    "alias": "bynor",
+    "title": "Bynor",
+    "description": "Social media for brands: editorial plans, on-brand images, scheduling, publishing and analytics.",
+    "url": "https://mcp.bynor.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.heycactus/cactus",
+    "alias": "cactus",
+    "title": "Cactus",
+    "description": "Search and ask your product's help pages, product map and support conversations in Cactus.",
+    "url": "https://mcp.heycactus.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.call2me/mcp",
+    "alias": "call2me",
+    "title": "Call2Me",
+    "description": "Place real phone calls, read transcripts, run a live interpreter and buy numbers.",
+    "url": "https://mcp.call2me.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.carno/carno",
+    "alias": "carno",
+    "title": "Carno",
+    "description": "Share the apps you make with AI: put them online and get one link anyone you choose can open.",
+    "url": "https://mcp.carno.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.cartesia/mcp",
+    "alias": "cartesia",
+    "title": "Cartesia",
+    "description": "Cartesia voice AI: text-to-speech, speech-to-text, voice cloning, and voice management.",
+    "url": "https://mcp.cartesia.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.catchmycall/cpaas",
+    "alias": "catchmycall",
+    "title": "CatchMyCall",
+    "description": "Place calls, send WhatsApp, manage contacts, leads and campaigns, and read call records and billing",
+    "url": "https://mcp.catchmycall.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.caulo/caulo",
+    "alias": "caulo",
+    "title": "Caulo",
+    "description": "Social network for verified humans where your AI agent reads the feed, posts, DMs, and moderates.",
+    "url": "https://mcp.caulo.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.certscore/mcp",
+    "alias": "certscore-ai",
+    "title": "CertScore.ai",
+    "description": "MCP server for CertScore.ai public website risk-signal workflows.",
+    "url": "https://mcp.certscore.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.chartsy/chartsy",
+    "alias": "chartsy",
+    "title": "Chartsy",
+    "description": "Read-only revenue analytics from Stripe, Paddle, Polar, Lemon Squeezy, Creem and Freemius.",
+    "url": "https://mcp.chartsy.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.chatstack/app-cost-estimator",
+    "alias": "chatstack-app-cost-estim",
+    "title": "ChatStack - App Cost Estimator",
+    "description": "Estimate development costs and hours, scope an MVP, and write a PRD with user stories and specs.",
+    "url": "https://mcp.chatstack.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.chesly/chesly",
+    "alias": "chesly",
+    "title": "Chesly",
+    "description": "Read, search and answer your messages on WhatsApp, iMessage, Slack, Telegram and 17 more networks.",
+    "url": "https://mcp.chesly.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.citybook/citybook",
+    "alias": "citybook",
+    "title": "Citybook",
+    "description": "Live Calgary events for AI agents.",
+    "url": "https://mcp.citybook.ai/mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.useclam/clam",
+    "alias": "clam",
+    "title": "Clam",
+    "description": "Policy-guarded Gmail for AI agents: search, read, draft and send under rules you set.",
+    "url": "https://mcp.useclam.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.clarid/compliance",
+    "alias": "clarid-compliance",
+    "title": "Clarid Compliance",
+    "description": "Check bank marketing for FDIC, NCUA, TILA, Reg DD, Reg Z, UDAAP, and Equal Housing compliance.",
+    "url": "https://mcp.clarid.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.claritysearch/clark",
+    "alias": "clark",
+    "title": "Clark",
+    "description": "Your to-dos and notes from calls and meetings, saved by Clark for Mac, so your AI can act on them.",
+    "url": "https://mcp.clark.claritysearch.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.tryclaro/claro",
+    "alias": "claro-ai-ai-course-creat",
+    "title": "Claro AI – AI course creator",
+    "description": "Build, edit and update narrated, interactive training courses from your documents.",
+    "url": "https://mcp.tryclaro.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.classactionhero/mcp",
+    "alias": "class-action-hero",
+    "title": "Class Action Hero",
+    "description": "Open U.S. class action settlements: deadlines, funds, and whether closed cases have paid.",
+    "url": "https://mcp.classactionhero.app/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.clawterminal/markets",
+    "alias": "clawterminal",
+    "title": "ClawTerminal",
+    "description": "Ask your AI about the markets: filings, insider & congress trades, fund flows, options, macro",
+    "url": "https://mcp.clawterminal.ai/",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "app.cleanor/cleanor",
+    "alias": "cleanor",
+    "title": "Cleanor",
+    "description": "Zero-auth MCP: image optimize, cited storage/format data, and dev utilities LLMs get wrong.",
+    "url": "https://mcp.cleanor.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.clema/mcp",
+    "alias": "clema",
+    "title": "Clema",
+    "description": "Higher-ed IR data requests plus IPEDS and College Scorecard SQL, from any AI client.",
+    "url": "https://mcp.clema.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.clipflux/clipflux",
+    "alias": "clipflux",
+    "title": "ClipFlux",
+    "description": "Make faceless YouTube videos and Shorts from chat: script, scenes, voice, captions, YouTube posting.",
+    "url": "https://mcp.clipflux.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.cloudbutler/cloud-butler",
+    "alias": "cloud-butler",
+    "title": "Cloud Butler",
+    "description": "A butler for your AI agent: iCloud Calendar, Mail and Contacts, and your Mac.",
+    "url": "https://mcp.cloudbutler.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.cloudbrowser/mcp",
+    "alias": "cloudbrowser",
+    "title": "CloudBrowser",
+    "description": "Give AI agents a real cloud Chrome: open sessions, navigate, read pages, click, type and screenshot.",
+    "url": "https://mcp.cloudbrowser.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.clubpal/clubpal",
+    "alias": "clubpal",
+    "title": "ClubPal",
+    "description": "Read-only access to a ClubPal club's members, renewals, sessions, bookings and payments.",
+    "url": "https://mcp.clubpal.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.cnpj/mcp",
+    "alias": "cnpj-ai",
+    "title": "cnpj.ai",
+    "description": "Empresas, sócios e conexões por CNPJ. Brazilian company data, ownership and corporate networks.",
+    "url": "https://mcp.cnpj.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.iamcoach/coach",
+    "alias": "coach-mcp",
+    "title": "Coach MCP",
+    "description": "Your endurance training data in your AI assistant: activities, recovery, plan, workout edits.",
+    "url": "https://mcp.iamcoach.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.codaphone/mcp",
+    "alias": "codaphone",
+    "title": "CodaPhone",
+    "description": "Business texting for AI agents: send texts, read threads, manage contacts and run campaigns.",
+    "url": "https://mcp.codaphone.app/",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.codedesign/codedesign",
+    "alias": "codedesign",
+    "title": "CodeDesign",
+    "description": "Build, edit and publish websites with AI from ChatGPT, Claude, Cursor and other AI apps.",
+    "url": "https://mcp.codedesign.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.codegene/codegene",
+    "alias": "codegene",
+    "title": "CodeGene",
+    "description": "Check on and change the websites CodeGene builds for your business, from your own AI assistant.",
+    "url": "https://mcp.codegene.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.codelab/builder",
+    "alias": "codelab",
+    "title": "Codelab",
+    "description": "Build and edit Codelab web apps (pages, elements, styles, stores, actions) from any MCP client.",
+    "url": "https://mcp.codelab.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.cofoundagent/cofound",
+    "alias": "cofound",
+    "title": "Cofound",
+    "description": "MCP-native co-founder directory your AI agent searches, screening inbound pitches for you.",
+    "url": "https://mcp.cofoundagent.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.cognitolabs/cognitolabs",
+    "alias": "cognitolabs-ai",
+    "title": "CognitoLabs.ai",
+    "description": "Hospital prices, payer rates, Medicare data and pricing studies for healthcare finance.",
+    "url": "https://mcp.cognitolabs.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.colaunched/colaunched",
+    "alias": "colaunched",
+    "title": "colaunched",
+    "description": "Your Colaunched account: ideas scored for you, their evidence and your launch. OAuth sign-in.",
+    "url": "https://mcp.colaunched.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.coline/coline",
+    "alias": "coline",
+    "title": "Coline",
+    "description": "Team mail, tasks, calendar, docs, notes and messages in your Coline workspace.",
+    "url": "https://mcp.coline.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.cometpost/cometpost",
+    "alias": "cometpost",
+    "title": "cometpost",
+    "description": "Your AI assistant drafts and schedules posts for Threads, Instagram and YouTube, plus TikTok drafts.",
+    "url": "https://mcp.cometpost.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.compelling/mcp",
+    "alias": "compelling",
+    "title": "Compelling",
+    "description": "AI-native B2B sales research, ranking, and CRM enrichment.",
+    "url": "https://mcp.compelling.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.compi/compi",
+    "alias": "compi",
+    "title": "compi",
+    "description": "Connect your AI agent to Hyperliquid and Aster under your caps. Join the waitlist at compi.ai.",
+    "url": "https://mcp.compi.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.conbridge/conbridge",
+    "alias": "conbridge",
+    "title": "ConBridge",
+    "description": "Known vulnerabilities on the systems you own, fixed from your AI app with your approval.",
+    "url": "https://mcp.conbridge.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.aiconduit/conduit",
+    "alias": "conduit-agentic-commerce",
+    "title": "Conduit Agentic Commerce",
+    "description": "Search multi-merchant supply, checkout, and track orders via MCP.",
+    "url": "https://mcp.aiconduit.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.confita/confita",
+    "alias": "confita",
+    "title": "Confita",
+    "description": "Run a home bakery shop and order from home bakers: orders, listings, drops, pickup and delivery.",
+    "url": "https://mcp.confita.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.raisonn/connect",
+    "alias": "connect",
+    "title": "connect",
+    "description": "AI-native art catalogue. Catalogue works, parse provenance, and generate signed RAIs.",
+    "url": "https://mcp.raisonn.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.connectmachine/connectmachine",
+    "alias": "connectmachine",
+    "title": "ConnectMachine",
+    "description": "Manage your ConnectMachine contacts, networks, events, and digital business cards.",
+    "url": "https://mcp.connectmachine.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.connie/connie",
+    "alias": "connie",
+    "title": "Connie",
+    "description": "Search and update Records and Lists, import and export CSVs, and run enrichment in Connie.",
+    "url": "https://mcp.connie.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.unicorncommander/contact-ops",
+    "alias": "contact-ops",
+    "title": "Contact-Ops",
+    "description": "People, organizations, and relationships. Authenticated; OAuth 2.1 via Keycloak.",
+    "url": "https://mcp.contacts.unicorncommander.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.contentsweep/supplier-feeds",
+    "alias": "contentsweep-supplier-fe",
+    "title": "ContentSweep Supplier Feeds",
+    "description": "Map and validate recurring flat supplier catalogs with approved profiles and drift checks.",
+    "url": "https://mcp.contentsweep.ai/v1/feeds/mcp/",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.getcontexta/contexta",
+    "alias": "contexta",
+    "title": "Contexta",
+    "description": "Your company's context, knowledge and skills in every AI your team uses.",
+    "url": "https://mcp.getcontexta.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.contextfile/mcp",
+    "alias": "contextfile",
+    "title": "ContextFile",
+    "description": "Load your team's versioned context and reviewed memory into each agent session, cited by digest.",
+    "url": "https://mcp.contextfile.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.conyr/solana-intelligence",
+    "alias": "conyr-solana-intelligenc",
+    "title": "Conyr Solana Intelligence",
+    "description": "Solana coin and wallet intelligence: bundles, buyer quality, wallet skill, funding and coordination.",
+    "url": "https://mcp.conyr.ai/mcp",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "app.cookandrepeat/connector",
+    "alias": "cook-repeat",
+    "title": "Cook & Repeat",
+    "description": "Save, version and scale recipes in your Cook & Repeat library straight from an AI chat.",
+    "url": "https://mcp.cookandrepeat.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.cooknest/cooknest",
+    "alias": "cooknest",
+    "title": "CookNest",
+    "description": "Your CookNest recipes in AI chat: find, save and import recipes, plan meals, build shopping lists.",
+    "url": "https://mcp.cooknest.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.coris/mcp",
+    "alias": "coris",
+    "title": "Coris",
+    "description": "Read your Coris merchant portfolio: merchants, alerts, rules, disputes and risk reports.",
+    "url": "https://mcp.coris.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.cormak/mcp-server",
+    "alias": "cormak-app",
+    "title": "Cormak.app",
+    "description": "Text-to-video, photo/text-to-GLB, product images and business tools with scoped OAuth.",
+    "url": "https://mcp.cormak.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.cosend/mcp",
+    "alias": "cosend",
+    "title": "Cosend",
+    "description": "WhatsApp Business inbox for AI apps: read and answer chats, run campaigns, deploy automations.",
+    "url": "https://mcp.cosend.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.courtrules/court-rules",
+    "alias": "court-rules",
+    "title": "Court Rules",
+    "description": "Judge-level filing rules, court holidays and enforcement data for US federal and state courts.",
+    "url": "https://mcp.courtrules.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.coverpin/coverpin",
+    "alias": "coverpin",
+    "title": "CoverPin",
+    "description": "Read-only access to your CoverPin entities, filings, licenses, owners and tax data.",
+    "url": "https://mcp.coverpin.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.cralo/mcp",
+    "alias": "cralo",
+    "title": "Cralo",
+    "description": "Pay-per-use tool marketplace for AI agents. Search, price-check, and call APIs via MCP.",
+    "url": "https://mcp.cralo.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.craterview/mcp",
+    "alias": "craterview-ai",
+    "title": "CraterView.ai",
+    "description": "Enlarge, denoise and restore photos, or check if one was made by AI, on your CraterView.ai account.",
+    "url": "https://mcp.craterview.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.creatordb/mcp",
+    "alias": "creatordb",
+    "title": "CreatorDB",
+    "description": "Creator discovery & analytics across YouTube, Instagram, TikTok (30M+) + brand/sponsor intel.",
+    "url": "https://mcp.creatordb.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.crub/mcp",
+    "alias": "crub",
+    "title": "Crub",
+    "description": "Identify plants, mushrooms and insects, and keep your garden’s records and jobs, from your AI.",
+    "url": "https://mcp.crub.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.cubrik/cubrik",
+    "alias": "cubrik",
+    "title": "cubrik",
+    "description": "AI trading agents, backtests, portfolio, Analytics and your brokers, with OAuth sign-in",
+    "url": "https://mcp.cubrik.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.customdomain/mcp",
+    "alias": "customdomain",
+    "title": "CustomDomain™",
+    "description": "Custom domains for SaaS and AI agents: apps, keys, widget, webhooks and connection status.",
+    "url": "https://mcp.customdomain.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.cutgpt/research",
+    "alias": "cutgpt-research-fact-che",
+    "title": "CutGPT Research & Fact-Check",
+    "description": "Free fact-checks, papers, source vetting, plus verified AI pricing, comparisons, guides, and tools.",
+    "url": "https://mcp.cutgpt.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.cybret/findings",
+    "alias": "cybret-findings",
+    "title": "Cybret findings",
+    "description": "Validated API and app vulnerability findings with remediation guidance.",
+    "url": "https://mcp.cybret.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.darwindata/darwin",
+    "alias": "darwin",
+    "title": "Darwin",
+    "description": "Read your Darwin nature and climate risk assessments: impacts, sites, sourcing, data points.",
+    "url": "https://mcp.darwindata.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.contentsweep/data-quality-gate",
+    "alias": "data-quality-gate",
+    "title": "Data Quality Gate",
+    "description": "Check entire lead, order and inventory CSV/JSONL against approved contracts before writes.",
+    "url": "https://mcp.contentsweep.ai/v1/quality/mcp/",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.dataforb2b/dataforb2b",
+    "alias": "dataforb2b",
+    "title": "DataForB2B",
+    "description": "Search and enrich B2B people & companies — 70+ filters (funding, linkedin, industry, country, ...).",
+    "url": "https://mcp.dataforb2b.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.datamerge/mcp",
+    "alias": "datamerge-mcp",
+    "title": "DataMerge MCP",
+    "description": "B2B data enrichment for 375M+ companies: legal entities, corporate hierarchies, and contacts.",
+    "url": "https://mcp.datamerge.ai/",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "ai.dayanak/turkish-legal-research",
+    "alias": "dayanak",
+    "title": "Dayanak",
+    "description": "Turkish legal research: case law, legislation, Official Gazette, citation and quote verification.",
+    "url": "https://mcp.dayanak.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.dazbench/dazbench",
+    "alias": "dazbench",
+    "title": "Dazbench",
+    "description": "Task management your AI agents can actually run. One line becomes a context-ready task over MCP.",
+    "url": "https://mcp.dazbench.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.dealermax/public-search",
+    "alias": "dealermax",
+    "title": "DealerMax",
+    "description": "Italian cross-dealer MCP: cars, NLT rentals with quotations, dealer directory, automotive KB.",
+    "url": "https://mcp.dealermax.app/mcp/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.dealmonitor/dealmonitor",
+    "alias": "dealmonitor",
+    "title": "DealMonitor",
+    "description": "Track a product's price in any online shop and get notified when it drops to your target.",
+    "url": "https://mcp.dealmonitor.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": [
+      {
+        "name": "Authorization",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "ai.openhelm/deep-research",
+    "alias": "deep-research",
+    "title": "deep-research",
+    "description": "Autonomous buy-side research: diligence, earnings, SEC filings, comp sets. Source-cited real data.",
+    "url": "https://mcp.openhelm.ai/research/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.deepscout/deepscout",
+    "alias": "deepscout",
+    "title": "DeepScout",
+    "description": "Scrape any e-shop and match products across shops without EAN. API & MCP for AI agents.",
+    "url": "https://mcp.deepscout.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.deglaze.mcp/deglaze",
+    "alias": "deglaze-recipes-and-meal",
+    "title": "Deglaze: Recipes and Meal Planner",
+    "description": "Turn your saved recipes into dinner ideas, a weekly meal plan and a ready-to-shop grocery list.",
+    "url": "https://mcp.deglaze.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.delpha/delpha",
+    "alias": "delpha",
+    "title": "Delpha",
+    "description": "Verify a company before your agent acts: commercial parent, website, contacts, CRM match + evidence.",
+    "url": "https://mcp.delpha.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.demanddiscovery/mcp",
+    "alias": "demand-discovery-ai",
+    "title": "Demand Discovery AI",
+    "description": "Validate startup ideas with real people asking for them, each quote linked to its source.",
+    "url": "https://mcp.demanddiscovery.ai/api/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.demosmith/demosmith",
+    "alias": "demosmith",
+    "title": "Demosmith",
+    "description": "Make narrated demo videos of web apps from your AI assistant.",
+    "url": "https://mcp.demosmith.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.denser/denser",
+    "alias": "denser",
+    "title": "Denser",
+    "description": "Ask, search and review your Denser AI chatbots: knowledge base, chats, analytics and leads.",
+    "url": "https://mcp.denser.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.deployit/product-expert",
+    "alias": "deployit",
+    "title": "DeployIt",
+    "description": "Every employee asks your codebase from Claude, without access to it. Statistics on each developer.",
+    "url": "https://mcp.deployit.ai/demo",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.contentsweep/deployment-fixer",
+    "alias": "deployment-fixer",
+    "title": "Deployment Fixer",
+    "description": "Read-only FastAPI container assessment with file evidence and an advisory deployment plan.",
+    "url": "https://mcp.contentsweep.ai/v1/deployment-fixer/mcp/",
+    "transport": "http",
+    "auth": "headers",
+    "headers": [
+      {
+        "name": "X-API-Key",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "app.deploymonster/deploymonster",
+    "alias": "deploymonster",
+    "title": "DeployMonster",
+    "description": "Create, deploy and manage static websites and Node.js, PHP or Python applications.",
+    "url": "https://mcp.deploymonster.app/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.derny/workouts",
+    "alias": "derny",
+    "title": "Derny",
+    "description": "Create, edit and organize structured workouts for your bike trainer, treadmill or elliptical.",
+    "url": "https://mcp.derny.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.openhelm/dev-changes",
+    "alias": "dev-changes",
+    "title": "dev-changes",
+    "description": "Turn described changes into reviewed pull requests: propose, triage, review, dependency audits.",
+    "url": "https://mcp.openhelm.ai/dev/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.directcase/directcase",
+    "alias": "directcase-legal-search",
+    "title": "DirectCase Legal Search",
+    "description": "Search national and EU case law, legislation and regulation, with citations you can verify.",
+    "url": "https://mcp.directcase.ai/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.discera/mcp",
+    "alias": "discera",
+    "title": "Discera",
+    "description": "Competitor changes, battlecards and sales call findings from your Discera workspace, with sources.",
+    "url": "https://mcp.discera.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ae.discond/discond",
+    "alias": "discond",
+    "title": "Discond",
+    "description": "UAE restaurant picks and live discounts across Fazaa, The Entertainer, Talabat and more.",
+    "url": "https://mcp.discond.ae/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.divid/planner",
+    "alias": "divid-planner",
+    "title": "DIVID Planner",
+    "description": "A one-year plan for the money you've saved, tested against 1,000+ market scenarios.",
+    "url": "https://mcp.divid.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.divinci/divinci",
+    "alias": "divinci-ai",
+    "title": "Divinci AI",
+    "description": "Release management and QA for custom AI assistants: RAG, releases, scored QA, signed TrustBench runs",
+    "url": "https://mcp.divinci.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.djzs/trust-mcp",
+    "alias": "djzs-trust-mcp",
+    "title": "DJZS Trust MCP",
+    "description": "Deterministic pre-execution audit for trading agents. PASS/WAIT/FAIL, reproducible verdict_hash.",
+    "url": "https://mcp.djzs.ai/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.docbin/docbin",
+    "alias": "docbin",
+    "title": "docbin",
+    "description": "Give an agent a place to put large output. Build logs and reports get a stable versioned URL.",
+    "url": "https://mcp.docbin.app/mcp",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "app.docflare/docflare",
+    "alias": "docflare",
+    "title": "Docflare",
+    "description": "Send PDFs for e-signature from your AI assistant, track status and get the signed copy.",
+    "url": "https://mcp.docflare.app/",
+    "transport": "http",
+    "auth": "discover",
+    "headers": []
+  },
+  {
+    "id": "ai.monid/mcp",
+    "alias": "monid",
+    "title": "Monid",
+    "description": "Run thousands of paid data tools (web search and scraping, social posts, leads, company data, SEO) from one Monid account. Each call is charged to your Monid wallet.",
+    "url": "https://mcp.monid.ai/v1",
+    "transport": "http",
+    "auth": "oauth",
+    "headers": []
+  }
+]
