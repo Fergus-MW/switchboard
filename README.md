@@ -19,7 +19,7 @@ Give every agent a single `/mcp` connection backed by workspaces, groups, encryp
 - **350+ OAuth connectors** — connect remote MCP servers from the bundled [MCP Registry](https://registry.modelcontextprotocol.io/) catalog in your browser, with AES-256-GCM encrypted credentials and automatic token refresh in PostgreSQL.
 - **Built-in multi-agent coordination** — peer agents in the same group coordinate through private messages, pub/sub topics, TTL locks, and shared tasks without polling or extra infrastructure.
 
-## Quick start
+## Run locally
 
 Install Docker with Compose, then run from the repository root:
 
